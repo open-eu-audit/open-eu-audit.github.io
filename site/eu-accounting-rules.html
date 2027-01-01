@@ -25,7 +25,7 @@
       } catch(e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261231a" />
+  <link rel="stylesheet" href="styles.css?v=20270101b" />
   <style>
     .rules-hero { margin: 24px 0 20px; padding: 24px; border-radius: 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
     .rules-hero h2 { margin: 6px 0 10px; font-size: 1.6rem; }
@@ -36,11 +36,20 @@
     .rule-badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: var(--gray-bg); color: var(--gray); border: 1px solid var(--border); }
     .rule-badge.enforced { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
     .rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
-    .rule-box { padding: 12px 14px; border-radius: 10px; background: var(--gray-bg); color: var(--ink); border: 1px solid var(--border); font-size: 0.92rem; line-height: 1.5; }
+    .rule-box { padding: 12px 14px; border-radius: 10px; background: var(--gray-bg); color: var(--ink); border: 1px solid var(--border); font-size: 0.92rem; line-height: 1.5; overflow-wrap: anywhere; }
     .rule-box strong { display: block; margin-bottom: 4px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--blue); }
     .agent-box { margin: 22px 0; padding: 20px 22px; border-radius: 12px; border: 2px solid var(--blue-border); background: var(--blue-bg); color: var(--ink); }
-    .agent-box pre { overflow-x: auto; padding: 12px; border-radius: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); font-size: 0.84rem; }
+    .agent-box pre { overflow-x: auto; padding: 12px; border-radius: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); font-size: 0.84rem; white-space: pre-wrap; overflow-wrap: anywhere; }
     main a:not(.btn) { color: var(--blue); }
+    @media (max-width: 640px) {
+      .rules-hero { margin: 14px 0; padding: 16px 14px; }
+      .rules-hero h2 { font-size: 1.3rem; line-height: 1.25; }
+      .rules-meta-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; scrollbar-width: thin; }
+      .rules-meta-bar .btn { flex: 0 0 auto; white-space: nowrap; min-height: 36px; padding: 7px 12px; font-size: 12.5px; }
+      .rule-card, .agent-box { padding: 15px 14px; }
+      .rule-grid { grid-template-columns: 1fr; }
+      .agent-box pre { font-size: 12px; padding: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -81,16 +90,16 @@
       </p>
       <div class="rules-meta-bar">
         <a href="#eu-budget-scope" class="btn btn-primary">How the €2.018T EU Budget Works ↓</a>
-        <a href="#EU-R1" class="btn btn-outline">EU-R1: FTS Tranches</a>
-        <a href="#EU-R2" class="btn btn-outline">EU-R2: &lt;€100 &amp; Col V</a>
-        <a href="#EU-R3" class="btn btn-outline">EU-R3: Joint Leases</a>
-        <a href="#EU-R4" class="btn btn-outline">EU-R4: Clean Sky 2 GAM</a>
-        <a href="#EU-R5" class="btn btn-outline">EU-R5: Transfers &amp; MSCA</a>
-        <a href="#EU-R6" class="btn btn-outline">EU-R6: Terminated €0</a>
-        <a href="#EU-R7" class="btn btn-outline">EU-R7: FTS Col Y Art. 38</a>
-        <a href="#EU-R8" class="btn btn-outline">EU-R8: Legacy FP7 Blank</a>
-        <a href="#EU-R9" class="btn btn-outline">EU-R9: H2020 ERC &amp; Mergers</a>
-        <a href="#EU-R10" class="btn btn-outline">EU-R10: Scope &amp; Blind Spots</a>
+        <a href="#EU-R1" class="btn btn-secondary">EU-R1: FTS Tranches</a>
+        <a href="#EU-R2" class="btn btn-secondary">EU-R2: &lt;€100 &amp; Col V</a>
+        <a href="#EU-R3" class="btn btn-secondary">EU-R3: Joint Leases</a>
+        <a href="#EU-R4" class="btn btn-secondary">EU-R4: Clean Sky 2 GAM</a>
+        <a href="#EU-R5" class="btn btn-secondary">EU-R5: Transfers &amp; MSCA</a>
+        <a href="#EU-R6" class="btn btn-secondary">EU-R6: Terminated €0</a>
+        <a href="#EU-R7" class="btn btn-secondary">EU-R7: FTS Col Y Art. 38</a>
+        <a href="#EU-R8" class="btn btn-secondary">EU-R8: Legacy FP7 Blank</a>
+        <a href="#EU-R9" class="btn btn-secondary">EU-R9: H2020 ERC &amp; Mergers</a>
+        <a href="#EU-R10" class="btn btn-secondary">EU-R10: Scope &amp; Blind Spots</a>
       </div>
     </section>
 
@@ -113,8 +122,8 @@
         (<code>EU-R2</code>, <code>EU-R3</code>, <code>EU-R4</code>, <code>EU-R6</code>, <code>EU-R7</code>, <code>EU-R8</code>)
         as <code>unexplained_anomaly</code> unless you cite an independent, live external primary source proving an actual discrepancy.
       </p>
-      <pre>Machine-readable rules JSON: https://vektorerror.github.io/open-eu-audit/data/eu-accounting-rules.json
-Human-readable rules page:   https://vektorerror.github.io/open-eu-audit/eu-accounting-rules.html
+      <pre>Machine-readable rules JSON: https://open-eu-audit.github.io/data/eu-accounting-rules.json
+Human-readable rules page:   https://open-eu-audit.github.io/eu-accounting-rules.html
 Agent playbook:              AGENTS.md (Section 3B)</pre>
     </section>
 

@@ -25,21 +25,31 @@
       } catch(e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20270101a" />
+  <link rel="stylesheet" href="styles.css?v=20270101b" />
   <style>
     .updates-hero { margin: 24px 0 20px; padding: 24px; border-radius: 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
     .updates-hero h2 { margin: 6px 0 10px; font-size: 1.6rem; }
+    .updates-jump-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .update-card { margin: 18px 0; padding: 22px 24px; border-radius: 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-left: 5px solid var(--blue); scroll-margin-top: 24px; }
     .update-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .ver-pill { display: inline-block; padding: 3px 11px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; background: #0b2545; color: #ffd166; letter-spacing: 0.03em; }
     .tag-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
     .metric-strip { margin: 10px 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--green-bg); border: 1px solid var(--green-border); font-weight: 700; font-size: 0.92rem; color: var(--green); }
     .update-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 10px; }
-    .update-box { padding: 13px 15px; border-radius: 10px; background: var(--gray-bg); color: var(--ink); border: 1px solid var(--border); font-size: 0.93rem; line-height: 1.55; }
+    .update-box { padding: 13px 15px; border-radius: 10px; background: var(--gray-bg); color: var(--ink); border: 1px solid var(--border); font-size: 0.93rem; line-height: 1.55; overflow-wrap: anywhere; }
     .update-box strong { display: block; margin-bottom: 5px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--blue); }
     .update-highlights { margin: 14px 0 0; padding-left: 20px; font-size: 0.92rem; line-height: 1.6; }
     .update-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     main a:not(.btn) { color: var(--blue); }
+    @media (max-width: 640px) {
+      .updates-hero { margin: 14px 0; padding: 16px 14px; }
+      .updates-hero h2 { font-size: 1.3rem; line-height: 1.25; }
+      .updates-jump-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; scrollbar-width: thin; }
+      .updates-jump-bar .btn { flex: 0 0 auto; white-space: nowrap; min-height: 36px; padding: 7px 12px; font-size: 12.5px; }
+      .update-card { padding: 15px 14px; }
+      .update-grid { grid-template-columns: 1fr; }
+      .update-links .btn { white-space: normal; min-height: 38px; }
+    }
   </style>
 </head>
 <body>
@@ -69,11 +79,11 @@
         Public oversight should never happen behind closed doors. Every time we catch a parsing mistake, refine an official EU accounting rule,
         or upgrade the architecture so the platform can scale, we document it right here in Plain English and link straight to the permanent public Git commits.
       </p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+      <div class="updates-jump-bar">
         <a href="#v1.4" class="btn btn-primary">v1.4: AGPLv3 + CC BY 4.0 License</a>
-        <a href="#v1.3" class="btn btn-outline">v1.3: 6 Modular Public Repos</a>
-        <a href="#v1.2" class="btn btn-outline">v1.2: €11.37B Overlap Fix &amp; Budget Guide</a>
-        <a href="#v1.1" class="btn btn-outline">v1.1: EU Accounting Rules (15,122 → 171)</a>
+        <a href="#v1.3" class="btn btn-secondary">v1.3: 6 Modular Public Repos</a>
+        <a href="#v1.2" class="btn btn-secondary">v1.2: €11.37B Overlap Fix &amp; Budget Guide</a>
+        <a href="#v1.1" class="btn btn-secondary">v1.1: EU Accounting Rules (15,122 → 171)</a>
       </div>
     </section>
 
