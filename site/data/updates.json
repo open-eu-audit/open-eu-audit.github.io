@@ -14,7 +14,7 @@
       "why_it_matters": "Even official European Commission bulk spreadsheets contain multi-billion-euro upstream mistakes that any closed black-box tracker (like Transparence Europe) blindly republishes without anyone able to inspect the raw math. Because open-eu-audit is 100% open source and verifiable row-by-row, we caught the EU's €39.50B Poland currency error, fixed every record straight from the Commission's own Knowledge Graph, and published the exact trail here in public.",
       "highlights": [
         "Fixed 1,287 upstream European Commission PLN-mislabeled-as-EUR rows in Kohesio using exact official Q226 (EUR) claims from linkedopendata.eu — correcting Poland from €85.02B (2,872 rows) to €45.52B (1,978 true ≥€5M projects) and dropping 894 sub-€5M PLN rows",
-        "All-EU-Funds total updated to 118,110 official grants totaling €414.05B net deduplicated (€425.41B gross across 5 portals)",
+        "All-EU-Funds total updated to 118,110 official grants totaling €414.05B net deduplicated (€425.42B gross across 5 portals)",
         "Expanded EU-R4 to reconcile 13 FP7 ENIAC & ARTEMIS Joint Undertaking tripartite co-funding grants (€9.23M) and verified 26 top H2020 anomalies (€18.89M) with live primary sources — narrowing remaining Orange anomalies from 171 down to 132"
       ],
       "links": [
