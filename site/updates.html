@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Updates &amp; Open Changelog — open-eu-audit (Transparence Europe Alternative)</title>
+  <meta name="description" content="Public changelog of open-eu-audit: why we upgraded to GNU AGPLv3 + CC BY 4.0 to stop closed-door private forks like Transparence Europe, split into 6 modular public repos, fixed €11.37B overlap, and cut 15,122 noisy flags to 171 genuine EU anomalies." />
+  <meta name="keywords" content="open-eu-audit updates, open-eu-audit changelog, Transparence Europe, AGPLv3, EU grants audit, open-source EU transparency" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://open-eu-audit.github.io/updates.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="open-eu-audit" />
+  <meta property="og:title" content="Public Updates &amp; Open Changelog — open-eu-audit" />
+  <meta property="og:description" content="Every major fix and upgrade to open-eu-audit (v1.1–v1.4) documented openly with permanent Git commits — GNU AGPLv3 license, 6 modular repos, €11.37B overlap fix, and EU Accounting Rules." />
+  <meta property="og:image" content="https://open-eu-audit.github.io/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://open-eu-audit.github.io/og-preview.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2545'/%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23ffd166'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%230b2545'%3EEU%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem("open_eu_audit_theme");
+        var dark = saved ? saved === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch(e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20270101a" />
+  <style>
+    .updates-hero { margin: 24px 0 20px; padding: 24px; border-radius: 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .updates-hero h2 { margin: 6px 0 10px; font-size: 1.6rem; }
+    .update-card { margin: 18px 0; padding: 22px 24px; border-radius: 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-left: 5px solid var(--blue); scroll-margin-top: 24px; }
+    .update-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .ver-pill { display: inline-block; padding: 3px 11px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; background: #0b2545; color: #ffd166; letter-spacing: 0.03em; }
+    .tag-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+    .metric-strip { margin: 10px 0 14px; padding: 10px 14px; border-radius: 10px; background: var(--green-bg); border: 1px solid var(--green-border); font-weight: 700; font-size: 0.92rem; color: var(--green); }
+    .update-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-top: 10px; }
+    .update-box { padding: 13px 15px; border-radius: 10px; background: var(--gray-bg); color: var(--ink); border: 1px solid var(--border); font-size: 0.93rem; line-height: 1.55; }
+    .update-box strong { display: block; margin-bottom: 5px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--blue); }
+    .update-highlights { margin: 14px 0 0; padding-left: 20px; font-size: 0.92rem; line-height: 1.6; }
+    .update-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    main a:not(.btn) { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">EU</div>
+        <div>
+          <h1><a href="index.html" style="color:inherit;text-decoration:none;">open-eu-audit</a></h1>
+          <p class="tagline">Public Updates &amp; Open Changelog — Every Fix Verified in Git</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <a href="index.html" class="btn btn-primary">← Back to Grant Explorer</a>
+        <a href="eu-accounting-rules.html" class="btn btn-outline">EU Accounting Rules</a>
+        <a href="data/updates.json" class="btn btn-outline" target="_blank" rel="noopener">Updates JSON ↗</a>
+        <button id="btn-theme-toggle" class="btn btn-outline" type="button" aria-label="Toggle dark mode">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 52px;">
+    <section class="updates-hero">
+      <span class="viz-eyebrow">100% Open Audit Trail · Zero Quiet Edits</span>
+      <h2>Recent Big Changes to open-eu-audit</h2>
+      <p>
+        Public oversight should never happen behind closed doors. Every time we catch a parsing mistake, refine an official EU accounting rule,
+        or upgrade the architecture so the platform can scale, we document it right here in Plain English and link straight to the permanent public Git commits.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+        <a href="#v1.4" class="btn btn-primary">v1.4: AGPLv3 + CC BY 4.0 License</a>
+        <a href="#v1.3" class="btn btn-outline">v1.3: 6 Modular Public Repos</a>
+        <a href="#v1.2" class="btn btn-outline">v1.2: €11.37B Overlap Fix &amp; Budget Guide</a>
+        <a href="#v1.1" class="btn btn-outline">v1.1: EU Accounting Rules (15,122 → 171)</a>
+      </div>
+    </section>
+
+    <div id="updates-container">
+      <p class="muted">Loading public updates from <code>data/updates.json</code>...</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("btn-theme-toggle");
+      function syncThemeBtn() {
+        var dark = document.documentElement.dataset.theme === "dark";
+        if (btn) btn.textContent = dark ? "Light" : "Dark";
+      }
+      syncThemeBtn();
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem("open_eu_audit_theme", next); } catch (e) {}
+          syncThemeBtn();
+        });
+      }
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" })[c];
+        });
+      }
+
+      fetch("data/updates.json")
+        .then(function (r) { return r.json(); })
+        .then(function (doc) {
+          var host = document.getElementById("updates-container");
+          if (!host || !Array.isArray(doc.updates)) return;
+          host.innerHTML = doc.updates.map(function (u) {
+            var hl = (u.highlights || []).map(function (item) {
+              return "<li>" + esc(item) + "</li>";
+            }).join("");
+            var links = (u.links || []).map(function (lk) {
+              var ext = /^https?:\/\//i.test(lk.url || "");
+              return '<a class="btn btn-secondary" href="' + esc(lk.url) + '"' +
+                (ext ? ' target="_blank" rel="noopener"' : "") + '>' + esc(lk.label) + '</a>';
+            }).join("");
+            return (
+              '<article class="update-card" id="' + esc(u.version) + '">' +
+                '<div class="update-head">' +
+                  '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">' +
+                    '<span class="ver-pill">' + esc(u.version) + '</span>' +
+                    '<span class="tag-pill">' + esc(u.tag) + '</span>' +
+                    '<h3 style="margin:0;font-size:1.22rem;">' + esc(u.title) + '</h3>' +
+                  '</div>' +
+                  '<span class="muted">' + esc(u.date) + '</span>' +
+                '</div>' +
+                '<div class="metric-strip">' + esc(u.headline_metric) + '</div>' +
+                '<div class="update-grid">' +
+                  '<div class="update-box"><strong>What Changed</strong>' + esc(u.what_changed) + '</div>' +
+                  '<div class="update-box"><strong>Why It Matters</strong>' + esc(u.why_it_matters) + '</div>' +
+                '</div>' +
+                (hl ? '<ul class="update-highlights">' + hl + '</ul>' : '') +
+                (links ? '<div class="update-links">' + links + '</div>' : '') +
+              '</article>'
+            );
+          }).join("");
+
+          if (window.location.hash) {
+            var targetId = decodeURIComponent(window.location.hash.slice(1));
+            var target = document.getElementById(targetId);
+            if (target) target.scrollIntoView({ behavior: "smooth" });
+          }
+        })
+        .catch(function (err) {
+          var host = document.getElementById("updates-container");
+          if (host) host.innerHTML = '<p class="muted">Could not load updates JSON: ' + esc(err) + '</p>';
+        });
+    })();
+  </script>
+</body>
+</html>

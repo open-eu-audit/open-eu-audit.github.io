@@ -1,0 +1,402 @@
+{
+  "101040238": {
+    "topic": "Industry & Materials",
+    "what_is_this": "Computer simulations that predict how strong and reliable complex industrial materials (like fiber-reinforced composites) will be even when their internal structure varies."
+  },
+  "101040439": {
+    "topic": "Science & Society",
+    "what_is_this": "Academic philosophy research studying how humans define and reason about what is right, wrong, good, or justified in ethics and knowledge."
+  },
+  "101040529": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Studying how bacteria defend themselves against viruses to discover new biological tricks that could inspire future antiviral medicines for humans."
+  },
+  "101040651": {
+    "topic": "Science & Society",
+    "what_is_this": "Physics research on ultra-thin stacked layers of graphene and similar 2D materials to discover exotic quantum properties for future quantum technologies."
+  },
+  "101041177": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Medical research on Herpes Simplex Virus 1 (the common cold-sore virus) to understand how it stays hidden inside cells and later reactivates."
+  },
+  "101041570": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Engineering biological proteins that can be switched on or off in real time using light or chemicals, for future biotech and medical tools."
+  },
+  "101043645": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Biology research studying how developing embryo cells (especially heart cells) read genetic instructions to decide what type of cell to become."
+  },
+  "101043957": {
+    "topic": "Science & Society",
+    "what_is_this": "Physics research controlling how electrons and light interact inside atom-thin 2D materials to study magnetism, superconductivity, and quantum states."
+  },
+  "101046458": {
+    "topic": "Science & Society",
+    "what_is_this": "Building new high-energy gamma-ray light sources using specially bent crystals for physics experiments and advanced imaging."
+  },
+  "101052200": {
+    "topic": "Clean Energy",
+    "what_is_this": "Europe's giant joint research programme working to build a nuclear fusion power plant (DEMO) to generate clean electricity for the power grid—using the same reaction that powers the sun."
+  },
+  "101052342": {
+    "topic": "Climate & Nature",
+    "what_is_this": "An EU-wide partnership coordinating governments and scientists across Europe to protect wildlife, restore ecosystems, and monitor biodiversity."
+  },
+  "101052416": {
+    "topic": "Science & Society",
+    "what_is_this": "Funding Europe's COST networking programme, which connects scientists and innovators across countries for conferences, workshops, and joint research."
+  },
+  "101055476": {
+    "topic": "Industry & Materials",
+    "what_is_this": "An EU-backed partnership linking 40 national funding agencies (Eureka) to help innovative small and medium businesses collaborate on research across borders."
+  },
+  "101056799": {
+    "topic": "Transport & Aviation",
+    "what_is_this": "Creating open virtual-replica software ('digital twins') to help shipping companies cut fuel use and carbon emissions across Europe's maritime fleet."
+  },
+  "101057014": {
+    "topic": "Health & Medicine",
+    "what_is_this": "An EU-wide partnership helping European and national safety agencies test chemical risks to human health and the environment."
+  },
+  "101058391": {
+    "topic": "Industry & Materials",
+    "what_is_this": "An advisory service helping EU-funded research projects turn their inventions into official European industry standards."
+  },
+  "101058427": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Building a shared European data platform so hospitals and scientists across countries can safely combine cancer research data to speed up treatments."
+  },
+  "101060742": {
+    "topic": "Climate & Nature",
+    "what_is_this": "Training local groups and policymakers in 8 EU countries to build better governance and skills for bio-based, eco-friendly local economies."
+  },
+  "101069740": {
+    "topic": "Clean Energy",
+    "what_is_this": "A demonstration system that captures wasted heat from heavy factories and turns it into carbon-free electricity."
+  },
+  "101069750": {
+    "topic": "Clean Energy",
+    "what_is_this": "A large joint EU and national funding partnership backing renewable energy, power grids, clean heating, energy storage, and carbon-capture projects."
+  },
+  "101071175": {
+    "topic": "Industry & Materials",
+    "what_is_this": "Developing lab-grown artificial hair, fur, and wool follicles so fur and wool can be produced continuously without harming live animals."
+  },
+  "101071178": {
+    "topic": "Chips, AI & Cyber",
+    "what_is_this": "Artificial intelligence research studying how machines can model 'what-if' scenarios and hidden situations to behave more intelligently in the real world."
+  },
+  "101072717": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Medical research studying sugar molecules on cell surfaces to find new treatments against human norovirus (the stomach-flu virus)."
+  },
+  "101079354": {
+    "topic": "Climate & Nature",
+    "what_is_this": "A networking partnership helping research institutes in smaller or less-funded EU countries build expertise in circular-economy and recycling tech."
+  },
+  "101083409": {
+    "topic": "Clean Energy",
+    "what_is_this": "Building a compact wood-pellet gasification, fuel-cell, and solar-panel power unit so apartment buildings can generate their own heat and electricity."
+  },
+  "101084321": {
+    "topic": "Clean Energy",
+    "what_is_this": "Testing a 4.8-megawatt floating offshore wind turbine anchored in 100-meter-deep ocean water using a new concrete floating platform."
+  },
+  "101084323": {
+    "topic": "Clean Energy",
+    "what_is_this": "Demonstrating floating offshore wind turbines in the deep waters of the Black Sea to unlock clean electricity for the region."
+  },
+  "101086110": {
+    "topic": "Clean Energy",
+    "what_is_this": "Linking Greek and Turkish solar-energy research hubs to build cross-border solar power projects, especially for farming and agriculture."
+  },
+  "101086178": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Developing sharper light-sensor modules for next-generation combined MRI and PET hospital scanners to catch dangerous diseases earlier."
+  },
+  "101088955": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Medical research studying how the nervous system controls fascia—the body's vast sheet of connective tissue surrounding muscles and organs."
+  },
+  "101093110": {
+    "topic": "Chips, AI & Cyber",
+    "what_is_this": "Building data-mining software capable of processing massive, ultra-fast streams of big data across cloud and local computers."
+  },
+  "101094250": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Developing next-generation biological microscopes (combining X-rays, cryo-electron, and live imaging) to see living cells and molecules in extreme detail."
+  },
+  "101094685": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Building an adaptive European early-warning and disease-modelling system to help health services prepare faster for future pandemics."
+  },
+  "101095426": {
+    "topic": "Health & Medicine",
+    "what_is_this": "A major EU-wide funding partnership coordinating cross-border clinical trials and medical research in heart disease, nanomedicine, and nutrition."
+  },
+  "101096329": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Developing a harmless, no-contact thermal-camera and AI screening method to detect breast cancer earlier without radiation or discomfort."
+  },
+  "101096425": {
+    "topic": "Climate & Nature",
+    "what_is_this": "Setting up mobile dismantling and recycling hubs so worn-out giant wind-turbine blades can be recycled into new materials instead of landfilled."
+  },
+  "101096455": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Developing simpler blood-test biomarkers to detect Alzheimer's disease earlier in regular doctor visits and improve treatments."
+  },
+  "101096672": {
+    "topic": "Clean Energy",
+    "what_is_this": "Retrofitting an older power plant on Denmark's Bornholm island with molten-salt heat storage, reused EV batteries, and flywheels to store renewable power."
+  },
+  "101099654": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Combining super-resolution microscopes, robotics, and AI to watch stem cells change in real time at huge scale."
+  },
+  "101101912": {
+    "topic": "Food & Farming",
+    "what_is_this": "A 3-year EU innovation funding plan (EIT Food) backing startups, training, and projects for healthier food, sustainable farming, and alternative proteins."
+  },
+  "101101946": {
+    "topic": "Transport & Aviation",
+    "what_is_this": "Flight-testing a lightweight 1,000-liter liquid hydrogen fuel tank built directly into the structure of an unmanned cargo aircraft."
+  },
+  "101112555": {
+    "topic": "Food & Farming",
+    "what_is_this": "Developing sustainable alternative sources of nutritious ingredients for human food and animal feed to lower farming's carbon footprint."
+  },
+  "101112673": {
+    "topic": "Transport & Aviation",
+    "what_is_this": "A 3-year EU city-transport funding plan (EIT Urban Mobility) backing cleaner public transit, cycling, logistics, and livable streets across Europe."
+  },
+  "101112701": {
+    "topic": "Transport & Aviation",
+    "what_is_this": "Setting up real-world 'Hydrogen Living Labs' in two European cities to test hydrogen-powered buses, trucks, and local transport."
+  },
+  "101112921": {
+    "topic": "Health & Medicine",
+    "what_is_this": "A 3-year EU healthcare innovation programme (EIT Health) funding medical startups, hospital tech, and training across Europe."
+  },
+  "101113034": {
+    "topic": "Industry & Materials",
+    "what_is_this": "A 3-year EU funding programme (EIT RawMaterials) backing mining, recycling, and startups so Europe depends less on imported metals and minerals."
+  },
+  "101113259": {
+    "topic": "Industry & Materials",
+    "what_is_this": "A 3-year EU industrial innovation plan (EIT Manufacturing) helping European factories modernize, automate, and cut emissions."
+  },
+  "101115253": {
+    "topic": "Chips, AI & Cyber",
+    "what_is_this": "Proving that digital computer data can be written and stored inside synthetic DNA molecules using ultra-dense semiconductor microchips."
+  },
+  "101116227": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Building an ultra-thin fiber-optic laser microscope so neuroscientists can watch live brain circuits firing inside moving animals."
+  },
+  "101118129": {
+    "topic": "Clean Energy",
+    "what_is_this": "Using artificial photosynthesis powered by sunlight to produce clean hydrogen and methanol fuels directly for chemical factories."
+  },
+  "101120301": {
+    "topic": "Industry & Materials",
+    "what_is_this": "Materials science research on colloidal gels—used in everyday products from paints to cosmetics and foods—to make industrial formulas more eco-friendly."
+  },
+  "101122332": {
+    "topic": "Climate & Nature",
+    "what_is_this": "Developing better recycling methods to recover valuable silicon and glass from old, broken solar panels and turn them back into new products."
+  },
+  "101130187": {
+    "topic": "Science & Society",
+    "what_is_this": "Building shared digital tools that help scientists plan, track, and verify that research data is openly shared and reusable."
+  },
+  "101132349": {
+    "topic": "Food & Farming",
+    "what_is_this": "A massive EU partnership across 31 countries running real-world farm 'living labs' to help European farmers transition to eco-friendly agriculture."
+  },
+  "101134993": {
+    "topic": "Chips, AI & Cyber",
+    "what_is_this": "A joint EU–US grant programme funding transatlantic research on next-generation internet privacy, trust, and security technologies."
+  },
+  "101135110": {
+    "topic": "Climate & Nature",
+    "what_is_this": "Using satellites and improved weather hydrology to build better early-warning systems for extreme floods and droughts."
+  },
+  "101135639": {
+    "topic": "Clean Energy",
+    "what_is_this": "Testing whether large floating solar-panel farms can survive harsh ocean waves, stay affordable, and avoid harming marine ecosystems."
+  },
+  "101137057": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Creating a standard 'quality label' for European medical datasets (HealthData@EU) so researchers know how reliable hospital data is before using it."
+  },
+  "101137074": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Building a secure platform combining genetic, microbiome, and health records to study how gut health affects brain diseases."
+  },
+  "101138031": {
+    "topic": "Clean Energy",
+    "what_is_this": "Designing electric-vehicle battery packs that come apart easily without solder so old EV batteries can safely get a 'second life' storing grid energy."
+  },
+  "101138842": {
+    "topic": "Industry & Materials",
+    "what_is_this": "Using smart, shape-shifting laser beams in metal 3D printing to produce stronger, defect-free industrial parts."
+  },
+  "101140638": {
+    "topic": "Transport & Aviation",
+    "what_is_this": "Developing jet engines that burn clean hydrogen fuel directly, supporting Europe's push toward zero-emission commercial aviation."
+  },
+  "101145822": {
+    "topic": "Health & Medicine",
+    "what_is_this": "An EU–African medical study testing handheld bedside ultrasound scanners to help clinics in Sub-Saharan Africa diagnose childhood lung infections."
+  },
+  "101156998": {
+    "topic": "Food & Farming",
+    "what_is_this": "Turning local manure, sewage sludge, and food waste into affordable, eco-friendly farm fertilizers."
+  },
+  "101160720": {
+    "topic": "Clean Energy",
+    "what_is_this": "Building an AI and gamified digital platform to help local communities save energy and join renewable-energy projects."
+  },
+  "101168438": {
+    "topic": "Chips, AI & Cyber",
+    "what_is_this": "Creating a predictive cybersecurity software toolbox to protect connected smart devices (IoT) and cloud servers from cyberattacks."
+  },
+  "101182279": {
+    "topic": "Chips, AI & Cyber",
+    "what_is_this": "Building a European pilot manufacturing line for energy-efficient specialty microchips (FD-SOI) to boost European semiconductor independence."
+  },
+  "101182350": {
+    "topic": "Climate & Nature",
+    "what_is_this": "Building a mobile recycling plant on a boat that visits European tourist islands to collect and recycle peak-season plastic waste."
+  },
+  "101183277": {
+    "topic": "Chips, AI & Cyber",
+    "what_is_this": "A giant European pilot factory developing ultra-advanced computer chips smaller than 2 nanometers so Europe stays competitive in leading-edge semiconductors."
+  },
+  "101194393": {
+    "topic": "Chips, AI & Cyber",
+    "what_is_this": "Designing experimental AI computer chips that use pulses of light (photonics) instead of electricity to run neural networks faster with less energy."
+  },
+  "101195079": {
+    "topic": "Health & Medicine",
+    "what_is_this": "A major European partnership coordinating governments, labs, and health agencies to respond faster to future infectious-disease outbreaks and pandemics."
+  },
+  "101197135": {
+    "topic": "Science & Society",
+    "what_is_this": "The second Horizon Europe funding wave for COST—Europe's long-running programme paying for international scientific collaboration networks and workshops."
+  },
+  "101212687": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Developing a brain-computer neural implant designed to restore functional eyesight to blind patients."
+  },
+  "101227458": {
+    "topic": "Industry & Materials",
+    "what_is_this": "A PhD training network across 8 European countries studying tiny mirror-image metal nanoclusters for cleaner chemical manufacturing."
+  },
+  "101235382": {
+    "topic": "Clean Energy",
+    "what_is_this": "Studying grid bottlenecks, local opposition ('Not In My Backyard'), and regulations to speed up building large wind and solar farms across the EU."
+  },
+  "101235677": {
+    "topic": "Clean Energy",
+    "what_is_this": "Developing advanced biorefineries that convert woody plant waste into renewable fuels for airplanes and ships."
+  },
+  "101239638": {
+    "topic": "Transport & Aviation",
+    "what_is_this": "Using AI-powered routing, suburban transit hubs, and greener delivery logistics to make travel around European city outskirts cleaner and safer."
+  },
+  "101249031": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Setting up a training hub in Sub-Saharan Africa to train local disease modellers so countries can track outbreaks like Ebola, Mpox, and cholera."
+  },
+  "101259512": {
+    "topic": "Health & Medicine",
+    "what_is_this": "A large European partnership funding joint research into mental health, neurological disorders, and brain diseases across Europe."
+  },
+  "101263875": {
+    "topic": "Space & Satellites",
+    "what_is_this": "Developing low-orbit satellite tracking technology to pinpoint aircraft and vessels more accurately from space."
+  },
+  "101264271": {
+    "topic": "Science & Society",
+    "what_is_this": "A 2026–2028 EU innovation funding plan (EIT Culture & Creativity) supporting European cultural, media, and creative-industry startups."
+  },
+  "101269525": {
+    "topic": "Transport & Aviation",
+    "what_is_this": "The 2026–2028 EU funding plan (EIT Urban Mobility) supporting sustainable city transport startups, education, and cleaner urban mobility."
+  },
+  "101269771": {
+    "topic": "Food & Farming",
+    "what_is_this": "The 2026–2028 EU funding plan (EIT Food) supporting agrifood startups, cutting food waste, and training entrepreneurs across Europe's food sector."
+  },
+  "101270329": {
+    "topic": "Science & Society",
+    "what_is_this": "An EU initiative helping European universities build stronger startup incubators, entrepreneurship courses, and innovation hubs."
+  },
+  "101287941": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Clinical research investigating whether human exposure to microplastics and nanoplastics triggers chronic inflammation and immune problems."
+  },
+  "101288631": {
+    "topic": "Food & Farming",
+    "what_is_this": "Researching smarter crop-breeding strategies to help European farmers grow tougher, climate-resilient crops."
+  },
+  "101293306": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Giving scientists across Europe rapid access to high-security labs and research facilities during infectious-disease outbreaks."
+  },
+  "101294242": {
+    "topic": "Climate & Nature",
+    "what_is_this": "Helping European cities buy climate-resilient, eco-friendly building materials through greener public procurement rules."
+  },
+  "101294850": {
+    "topic": "Industry & Materials",
+    "what_is_this": "Replacing coal-fired steelmaking furnaces with electric heating reactors to slash CO2 emissions from European steel factories."
+  },
+  "101296478": {
+    "topic": "Space & Satellites",
+    "what_is_this": "Using space satellites and radar imaging to spot ocean oil spills and track illegal ship pollution automatically from orbit."
+  },
+  "101297311": {
+    "topic": "Chips, AI & Cyber",
+    "what_is_this": "Building a sharper, speckle-free miniature light projector chip to make next-generation Augmented Reality (AR) glasses lighter and more affordable."
+  },
+  "101310979": {
+    "topic": "Health & Medicine",
+    "what_is_this": "A PhD research network studying how cell metabolism affects brain development to understand rare childhood neurodevelopmental disorders."
+  },
+  "101316812": {
+    "topic": "Chips, AI & Cyber",
+    "what_is_this": "Creating a shared virtual chip-design platform so European startups and small companies can afford to design custom microchips."
+  },
+  "190111595": {
+    "topic": "Clean Energy",
+    "what_is_this": "Building a European factory for cheaper, safer zinc-ion batteries designed for stationary power-grid storage using standard battery equipment."
+  },
+  "190120429": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Developing a minimally invasive implantable medical device that helps weakened hearts pump naturally in patients with heart failure."
+  },
+  "190124455": {
+    "topic": "Health & Medicine",
+    "what_is_this": "A late-stage clinical trial testing a targeted anti-cancer gene therapy (VB-111) for patients with hard-to-treat ovarian cancer."
+  },
+  "190138295": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Developing a drug (LCTB-21) aimed at improving learning, memory, and independence for people with Down Syndrome."
+  },
+  "190163360": {
+    "topic": "Clean Energy",
+    "what_is_this": "Building a cheaper, eco-friendly farm biogas system that turns agricultural waste into clean biomethane fuel without expensive steel or concrete tanks."
+  },
+  "190183175": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Lab-manufacturing human blood-clotting proteins (fibrinogen and thrombin) used to stop bleeding during surgery without relying on blood donors."
+  },
+  "190186747": {
+    "topic": "Health & Medicine",
+    "what_is_this": "Developing an ultra-sensitive blood test using fluorescent 'micro-pearls' to test patients for many allergies all at once."
+  }
+}

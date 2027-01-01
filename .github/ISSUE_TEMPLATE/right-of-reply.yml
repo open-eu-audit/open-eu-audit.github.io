@@ -1,0 +1,48 @@
+name: Official Right of Reply (Project Coordinator / Beneficiary)
+description: Submit an official public explanation or supporting document for a grant listed in open-eu-audit.
+title: "[Right of Reply] Grant ID: "
+labels: ["right-of-reply"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep public EU grant records accurate and fair.
+        Verified official explanations are published prominently alongside the grant record and AI scorecards.
+  - type: input
+    id: grant_id
+    attributes:
+      label: EU Grant Agreement ID
+      description: Example: 101083409
+      placeholder: "101083409"
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation Name & Role
+      description: Your organisation name and role in the consortium (e.g., Coordinator, Partner, EU Project Officer).
+      placeholder: "BIOS Bioenergiesysteme GmbH — Project Coordinator"
+    validations:
+      required: true
+  - type: input
+    id: official_url
+    attributes:
+      label: Official Verification / Supporting Document URL
+      description: Link to an official project page, CORDIS update, press release, annual report, or public registry confirming the explanation.
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Factual Explanation
+      description: Please provide a clear factual explanation (e.g., grant amendment, partner withdrawal/replacement, nationally funded associated partner, unused ceiling).
+    validations:
+      required: true
+  - type: checkboxes
+    id: public_confirm
+    attributes:
+      label: Publication Confirmation
+      options:
+        - label: I confirm this response contains public factual information suitable for publication in this open-source transparency archive.
+          required: true

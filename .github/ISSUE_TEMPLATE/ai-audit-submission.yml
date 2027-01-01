@@ -1,0 +1,26 @@
+name: AI Audit Submission (Single or Batch Scorecard)
+description: Submit 1 or up to 25 AI-generated EU grant scorecards without using Git or Python.
+title: "[AI Audit] "
+labels: ["ai-audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste **one JSON scorecard** OR a **JSON array (`[...]`) of up to 25 scorecards** below.
+        GitHub's **Automatic Bouncer** will check completeness, exact EU math, live links, and factual wording—then automatically file valid scorecards and update the website!
+        See `AGENTS.md` for the exact format, or use the **Unleash Your AI → Paste & Check** box on the website.
+  - type: textarea
+    id: scorecards_json
+    attributes:
+      label: Scorecard JSON (single object or batch array)
+      description: Paste inside a ```json ... ``` code block (or raw JSON).
+      placeholder: |
+        ```json
+        {
+          "schema_version": "1.0",
+          "grant_id": "101083409",
+          ...
+        }
+        ```
+    validations:
+      required: true

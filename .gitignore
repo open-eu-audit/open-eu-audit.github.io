@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Raw downloaded CORDIS zip cache (large official archives, re-downloadable from EU)
+data/raw_cache/
+
+# Generated website audit shards & per-case consensus files (built fresh on deploy, not committed to Git)
+site/data/audit_shards/
+data/cases/*/consensus.json
+
+# Local environment secrets (never commit API keys!)
+.env
+.env.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

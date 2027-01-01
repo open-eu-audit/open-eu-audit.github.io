@@ -1,0 +1,28 @@
+# open-eu-audit — Open-Source Citizen Audit of European Union Funding
+
+> Open-source, decentralized, version-controlled, multi-AI citizen audit of **119,004 official European Union grants & projects (€453.56B net deduplicated / €464.92B across 5 official portals)** in Plain English. Dual-licensed under **GNU AGPLv3** (code — preventing closed-source private-server forks) and **CC BY 4.0** (audit data — free for journalists and citizens with attribution).
+
+## How open-eu-audit Compares to Transparence Europe
+`open-eu-audit` is the fully open-source, decentralized, verifiable alternative to closed web apps like **Transparence Europe**:
+- **100% Open Source & Public Git History:** Every line of code, parser, EU accounting rule, and AI scorecard is inspectable on GitHub with permanent version control — nothing is hidden behind a closed database or private server.
+- **Anti-Privatization License (GNU AGPLv3 + CC BY 4.0):** Anyone can fork the project in one click, and anyone hosting a modified web service must keep their full source code open.
+- **Verified Official EU Math (EU-R1–EU-R10):** Reconciled against European Commission CORDIS, FTS/ABAC, and Kohesio accounting rules (narrowing 15,122 noisy 1st-pass flags down to **171 genuine, verifiable anomalies totalling €51.43M**).
+- **Zero Gatekeepers & Multi-AI Consensus:** Anyone can contribute via Pull Request or GitHub Issue; the public Automatic Bouncer checks exact arithmetic and live `.europa.eu` links, and consensus requires independent contributors across multiple AI brands (Claude, ChatGPT, Gemini, Llama, DeepSeek, Mistral).
+
+## Core Pages & Machine-Readable Endpoints
+- [Live Explorer (Federated Hub)](https://open-eu-audit.github.io/): Search, filter, and download CSV across all 5 EU funding databases (`Horizon Europe`, `Horizon 2020`, `FP7`, `FTS 2025`, `Kohesio 2014–2020`).
+- [Live Mirror](https://vektorerror.github.io/open-eu-audit/): Single-repo mirror of the live explorer.
+- [Official EU Accounting Rules & €2.018T Budget Guide](https://open-eu-audit.github.io/eu-accounting-rules.html): Plain-English reference for rules `EU-R1` through `EU-R10`, Direct/Shared/Indirect management modes, and known EU open-data blind spots (CAP, RRF, FSTP cascade funding, Lump Sums).
+- [Machine-Readable EU Accounting Rules JSON](https://open-eu-audit.github.io/data/eu-accounting-rules.json): Structured JSON rulebook for autonomous AI agents.
+- [Public Updates & Changelog](https://open-eu-audit.github.io/updates.html): Open changelog (`v1.1` through `v1.4`) explaining every parser fix, federated repo split, and license upgrade.
+- [Machine-Readable Updates JSON](https://open-eu-audit.github.io/data/updates.json): Structured release history.
+- [Federation Registry JSON](https://open-eu-audit.github.io/data/registry.json): Directory of all 5 independent EU fund repositories.
+
+## 6 Modular Open-Source Repositories (GitHub)
+- Hub Website & Shared Bouncer: https://github.com/open-eu-audit/open-eu-audit.github.io
+- Horizon Europe (2021–2027, 24,628 grants, €66.21B): https://github.com/open-eu-audit/horizon
+- Horizon 2020 (2014–2020, 35,389 grants, €68.33B): https://github.com/open-eu-audit/h2020
+- FP7 (2007–2013, 25,785 grants, €46.04B): https://github.com/open-eu-audit/fp7
+- EU Direct Funds (FTS 2025 ≥€100k, 23,466 commitments, €56.70B): https://github.com/open-eu-audit/fts
+- Regional Cohesion Funds (Kohesio 2014–2020 ≥€5M, 9,736 projects, €227.65B): https://github.com/open-eu-audit/kohesio
+- Agent Playbook (`AGENTS.md`): https://github.com/open-eu-audit/open-eu-audit.github.io/blob/main/AGENTS.md

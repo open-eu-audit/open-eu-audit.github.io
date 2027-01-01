@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "hub_repo": "open-eu-audit/open-eu-audit.github.io",
+  "hub_url": "https://open-eu-audit.github.io/",
+  "orgs_base": "https://open-eu-audit.github.io/horizon/data/orgs",
+  "programmes": [
+    {
+      "code": "HORIZON",
+      "repo": "open-eu-audit/horizon",
+      "data_base": "https://open-eu-audit.github.io/horizon/data",
+      "case_shard_subdir": ""
+    },
+    {
+      "code": "H2020",
+      "repo": "open-eu-audit/h2020",
+      "data_base": "https://open-eu-audit.github.io/h2020/data",
+      "case_shard_subdir": "H2020"
+    },
+    {
+      "code": "FP7",
+      "repo": "open-eu-audit/fp7",
+      "data_base": "https://open-eu-audit.github.io/fp7/data",
+      "case_shard_subdir": "FP7"
+    },
+    {
+      "code": "FTS",
+      "repo": "open-eu-audit/fts",
+      "data_base": "https://open-eu-audit.github.io/fts/data",
+      "case_shard_subdir": "FTS"
+    },
+    {
+      "code": "KOHESIO",
+      "repo": "open-eu-audit/kohesio",
+      "data_base": "https://open-eu-audit.github.io/kohesio/data",
+      "case_shard_subdir": "KOHESIO"
+    }
+  ]
+}

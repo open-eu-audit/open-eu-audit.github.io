@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>open-eu-audit — Open-Source EU Grants Audit &amp; Transparence Europe Alternative</title>
+  <meta name="description" content="Open-source, decentralized alternative to Transparence Europe: follow 119,004 official EU grants (€453.56B) across Horizon Europe, Horizon 2020, FP7, FTS, and Kohesio in Plain English. Audit citoyen open-source des subventions européennes." />
+  <meta name="keywords" content="open-eu-audit, Transparence Europe, Transparence Europe alternative, EU grants, EU subsidies audit, Horizon Europe, Horizon 2020, FP7, EU Direct Funds FTS, Kohesio, CORDIS open data, EU spending transparency, subventions européennes, transparence budget UE, AGPLv3" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://open-eu-audit.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2545'/%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23ffd166'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%230b2545'%3EEU%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="open-eu-audit" />
+  <meta property="og:url" content="https://open-eu-audit.github.io/" />
+  <meta property="og:title" content="open-eu-audit — Open-Source EU Grants Audit &amp; Transparence Europe Alternative" />
+  <meta property="og:description" content="100% open-source, decentralized alternative to Transparence Europe. Explore 119,004 official EU grants (€453.56B) across Horizon Europe, H2020, FP7, FTS &amp; Kohesio — filtered to 171 genuine anomalies via Official EU Accounting Rules." />
+  <meta property="og:image" content="https://open-eu-audit.github.io/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="open-eu-audit — Open-Source EU Grants Audit &amp; Transparence Europe Alternative" />
+  <meta name="twitter:description" content="Follow €453.56B across 119,004 official EU grants (Horizon, H2020, FP7, FTS, Kohesio) in Plain English — 100% open-source (AGPLv3 + CC BY 4.0) alternative to Transparence Europe." />
+  <meta name="twitter:image" content="https://open-eu-audit.github.io/og-preview.png" />
+
+  <!-- Structured Data (Google Search, Google Dataset Search & AI Search) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Dataset",
+        "name": "open-eu-audit — Open-Source European Union Public Grants & Subsidies Audit (119,004 Grants)",
+        "alternateName": ["Open EU Audit", "Open-Source Alternative to Transparence Europe", "Audit Citoyen Open-Source des Subventions Européennes"],
+        "description": "Open-source, decentralized, version-controlled multi-AI citizen audit of 119,004 official European Union grants and contracts (€453.56B net deduplicated across Horizon Europe, Horizon 2020, FP7, FTS 2025, and Kohesio 2014-2020) using official European Commission CORDIS, FTS, and Kohesio open data with Plain-English translations and 10 Official EU Accounting Rules (EU-R1 to EU-R10).",
+        "url": "https://open-eu-audit.github.io/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "isAccessibleForFree": true,
+        "creator": {
+          "@type": "Organization",
+          "name": "open-eu-audit contributors",
+          "url": "https://github.com/open-eu-audit"
+        },
+        "keywords": [
+          "open-eu-audit",
+          "Transparence Europe",
+          "Transparence Europe alternative",
+          "EU grants",
+          "EU subsidies",
+          "Horizon Europe",
+          "Horizon 2020",
+          "FP7",
+          "EU Financial Transparency System FTS",
+          "Kohesio",
+          "CORDIS",
+          "European Union spending",
+          "subventions européennes",
+          "transparence budget UE",
+          "public transparency",
+          "citizen audit",
+          "open data"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is open-eu-audit and how does it compare to Transparence Europe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "open-eu-audit is a 100% open-source, decentralized, version-controlled alternative to closed web apps like Transparence Europe. Every line of code (GNU AGPLv3), every official EU dataset (119,004 grants / €453.56B across Horizon Europe, H2020, FP7, FTS, and Kohesio), every EU accounting rule, and every individual AI audit lives in public on GitHub with permanent commit history and zero gatekeepers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does open-eu-audit prevent false alarms in EU funding data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "open-eu-audit enforces 10 published Official EU Accounting Rules (EU-R1 through EU-R10) across its parsers and Automatic Bouncer, eliminating false positives from FTS multi-tranche commitments, sub-€100 rounding dust, ABAC unsplit joint leases, Clean Sky 2 umbrella grants, portable ERC transfers, and €0-gap terminated grants — narrowing 15,122 raw flags down to 171 genuine, verifiable anomalies."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem("open_eu_audit_theme");
+        var dark = saved ? saved === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch(e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261230h" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">EU</div>
+        <div>
+          <h1>open-eu-audit</h1>
+          <p class="tagline">Decentralized · Version-Controlled · Multi-AI Consensus</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <a href="updates.html" class="btn btn-outline">Updates</a>
+        <a href="eu-accounting-rules.html" class="btn btn-outline">EU Accounting Rules</a>
+        <a href="#about" class="btn btn-outline">About</a>
+        <button id="btn-theme-toggle" class="btn btn-outline" type="button" aria-label="Toggle dark mode">Dark</button>
+        <div class="mode-switch" role="group" aria-label="Reading mode">
+          <button id="mode-plain" class="mode-btn active" type="button">Plain English</button>
+          <button id="mode-jargon" class="mode-btn" type="button">Official EU Jargon</button>
+        </div>
+        <button id="btn-how-ai" class="btn btn-primary" type="button">Unleash Your AI</button>
+        <button id="btn-export-csv" class="btn btn-outline" type="button">Download CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="caveat-banner">
+    <div class="container">
+      <strong>Fair &amp; Factual Notice:</strong>
+      All baseline numbers come directly from the European Commission's official CORDIS, FTS, and Kohesio open-data portals.
+      A grant's <strong>maximum promise</strong>
+      <button class="tip-btn" type="button" data-tip="The maximum amount the EU agreed to pay — like a credit limit, not necessarily cash already spent.">?</button>
+      not matching listed partners is <strong>not</strong> proof of missing funds or wrongdoing.
+      Any listed organisation may post an official explanation via <em>Right of Reply</em>.
+      <a href="eu-accounting-rules.html" class="banner-link">EU Accounting Rules &amp; Budget Guide (EU-R1–R10) →</a>
+      <a href="#false-alarms-guide" class="banner-link" style="margin-left:10px;">30-Second Guide: False Alarms vs. Red Flags ↓</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Collapsible Mission & Open-vs-Closed Comparison Card -->
+    <section id="why-open" class="manifesto-card" aria-labelledby="manifesto-heading">
+      <div class="manifesto-top">
+        <div class="manifesto-intro">
+          <span class="viz-eyebrow">Open Public Infrastructure · 119,004 EU Grants (~€453.55B Deduplicated) · Official EU Accounting Rules v1.2</span>
+          <h2 id="manifesto-heading">Why would I use open-eu-audit instead of Transparence Europe?</h2>
+          <p class="manifesto-lead">
+            Putting a spotlight on EU spending—like <a href="https://x.com/Guigz75116" target="_blank" rel="noopener">@Guigz75116</a>'s Transparence Europe—is the right goal,
+            but running public accountability as a closed, gatekept, one-person web app is fundamentally flawed.
+            A public watchdog cannot be a black box you are asked to trust on faith.
+          </p>
+          <div class="manifesto-chips" aria-label="Key architectural differences">
+            <span class="mchip">✓ 100% Open Source &amp; Forkable</span>
+            <span class="mchip">✓ Full Git Version History</span>
+            <span class="mchip">✓ Zero Gatekeepers</span>
+            <span class="mchip">✓ Hard to Game (Multi-AI Consensus)</span>
+            <span class="mchip">✓ 5 EU Funds Live (119,004 Grants)</span>
+          </div>
+        </div>
+        <div class="manifesto-actions">
+          <button id="btn-toggle-manifesto" class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="manifesto-body">
+            Why this instead of Transparence Europe? ↓
+          </button>
+        </div>
+      </div>
+
+      <div id="manifesto-body" class="manifesto-body hidden">
+        <div class="manifesto-why-box">
+          <h3>Why would I use this and not Transparence Europe?</h3>
+          <div class="manifesto-why-grid">
+            <div class="manifesto-why-item">
+              <strong>1. You don't have to trust anyone—verify it yourself</strong>
+              <p>Every euro, every line of code, every validation rule, and every individual AI scorecard is public on GitHub with permanent Git commit history. Nothing can be quietly edited, filtered, or deleted behind closed doors.</p>
+            </div>
+            <div class="manifesto-why-item">
+              <strong>2. Zero gatekeepers, zero invite-only working groups</strong>
+              <p>Just browsing takes no account at all. To submit AI checks, you only need a <a href="https://github.com/signup" target="_blank" rel="noopener">free GitHub account ↗</a> (a public receipt book run by Microsoft—zero coding, at least 2 days old to block throwaway bots). Point any AI at <code>AGENTS.md</code> or paste a batch in your browser, and the public Automatic Bouncer checks the math and live <code>.europa.eu</code> links in seconds.</p>
+            </div>
+            <div class="manifesto-why-item">
+              <strong>3. Built to scale—and impossible to shut down</strong>
+              <p>All <strong>119,004 major EU grants (~€453.55B deduplicated / €464.92B raw across 5 portals)</strong> were first-pass audited in under 24 hours and filtered with strict <a href="eu-accounting-rules.html">Official EU Accounting Rules (EU-R1–R10)</a> (leaving <strong><span id="manifesto-orange-count">171</span> genuine suspected anomalies</strong> ready for independent 2nd &amp; 3rd AI cross-checks). Anyone can <em>fork</em> the entire project in one click.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="manifesto-subhead">Structural Comparison: Closed Web App vs. Open Public Protocol</h3>
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>What Matters for Public Oversight</th>
+                <th class="col-closed">Closed Web App (Transparence Europe / @Guigz75116)</th>
+                <th class="col-open">Open Protocol (open-eu-audit)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Transparent &amp; Open Source</strong></td>
+                <td class="cell-closed">× Closed black-box hosted app—nobody can inspect the code, parsing scripts, or how scores are generated.</td>
+                <td class="cell-open">✓ 100% Open Source on GitHub (<strong>GNU AGPLv3</strong> code + <strong>CC BY 4.0</strong> data). Every line of code and rule is open — and AGPLv3 stops anyone from taking it closed-source.</td>
+              </tr>
+              <tr>
+                <td><strong>Verifiable &amp; Version Control</strong></td>
+                <td class="cell-closed">× No public commit log or audit trail; visitors cannot prove a record wasn't quietly changed or removed.</td>
+                <td class="cell-open">✓ Full Git version history on every file. Every verdict links straight to live official <code>.europa.eu</code> primary sources.</td>
+              </tr>
+              <tr>
+                <td><strong>Resistance to Gaming</strong></td>
+                <td class="cell-closed">× Manual submissions without public automated math verification or cross-brand AI consensus can be skewed or flooded.</td>
+                <td class="cell-open">✓ Public Automatic Bouncer verifies exact EU math, live links, 1 check/contributor, and requires 3+ people across 2+ AI brands for agreement.</td>
+              </tr>
+              <tr>
+                <td><strong>Gatekeeping &amp; Single Point of Failure</strong></td>
+                <td class="cell-closed">× One central admin controls the database, approvals, and private working groups—if one person steps away, everything stalls.</td>
+                <td class="cell-open">✓ Permissionless &amp; ownerless: no moderator bottleneck, no Discord gatekeeping—anyone can contribute immediately.</td>
+              </tr>
+              <tr>
+                <td><strong>Can the Public Fork It?</strong></td>
+                <td class="cell-closed">× No—data and logic are locked inside a single hosted site.</td>
+                <td class="cell-open">✓ 1-click Fork on GitHub copies the entire codebase, official dataset, and website forever.</td>
+              </tr>
+              <tr>
+                <td><strong>Speed &amp; AI-Agent Scale</strong></td>
+                <td class="cell-closed">× Slow manual form-clicking one grant at a time turns public auditing into months of busywork.</td>
+                <td class="cell-open">✓ AI-agent native: 118,947 grants across Horizon Europe, H2020, FP7, FTS, and Kohesio first-pass checked in &lt;24 hours.</td>
+              </tr>
+              <tr>
+                <td><strong>Fairness &amp; Credibility</strong></td>
+                <td class="cell-closed">× Unchecked single-reviewer takes risk turning normal EU accounting quirks into false alarms.</td>
+                <td class="cell-open">✓ Separates grant ceilings from disbursed cash, blocks defamatory claims without proof, and gives every organisation an open <em>Right of Reply</em>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="manifesto-footer-actions">
+          <button id="btn-manifesto-ai" class="btn btn-primary" type="button">Unleash Your AI (Verify Flagged Grants)</button>
+          <a class="btn btn-secondary" href="https://github.com/open-eu-audit" target="_blank" rel="noopener">Inspect Code &amp; Federated Repos on GitHub ↗</a>
+          <button id="btn-collapse-manifesto" class="btn btn-secondary" type="button">Collapse ↑</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EU Programme Switcher ("Everything" + All 5 Live Official EU Funds) -->
+    <section class="programme-bar" aria-label="EU funding programmes">
+      <div class="programme-bar-head">
+        <span class="viz-eyebrow">Official EU Funding Programmes · 5 Live Databases</span>
+        <span class="muted" id="programme-bar-note">Click any EU fund to focus, or stay on All EU Funds (Everything) for the combined picture</span>
+      </div>
+      <div class="programme-tabs" role="tablist" aria-label="Select EU funding programme">
+        <button class="prog-tab active" data-programme="all" role="tab" aria-selected="true" type="button">
+          <span class="prog-tab-title">All EU Funds (Everything)</span>
+          <span class="prog-tab-meta" id="prog-meta-all">Loading totals...</span>
+        </button>
+        <button class="prog-tab" data-programme="HORIZON" role="tab" aria-selected="false" type="button">
+          <span class="prog-tab-title">
+            Horizon Europe (2021–2027)
+            <span class="tip-btn" data-tip="The European Union's current flagship research &amp; innovation funding programme (2021–2027, official CORDIS data)." role="button" tabindex="0">?</span>
+          </span>
+          <span class="prog-tab-meta" id="prog-meta-HORIZON">Loading...</span>
+        </button>
+        <button class="prog-tab" data-programme="H2020" role="tab" aria-selected="false" type="button">
+          <span class="prog-tab-title">
+            Horizon 2020 (2014–2020)
+            <span class="tip-btn" data-tip="Previous EU research &amp; innovation programme (2014–2020, official CORDIS data)." role="button" tabindex="0">?</span>
+          </span>
+          <span class="prog-tab-meta" id="prog-meta-H2020">Loading...</span>
+        </button>
+        <button class="prog-tab" data-programme="FP7" role="tab" aria-selected="false" type="button">
+          <span class="prog-tab-title">
+            FP7 (2007–2013)
+            <span class="tip-btn" data-tip="Seventh EU Framework Programme for Research &amp; Technological Development (2007–2013, official CORDIS data)." role="button" tabindex="0">?</span>
+          </span>
+          <span class="prog-tab-meta" id="prog-meta-FP7">Loading...</span>
+        </button>
+        <button class="prog-tab" data-programme="FTS" role="tab" aria-selected="false" type="button">
+          <span class="prog-tab-title">
+            EU Direct Funds (FTS 2025)
+            <span class="tip-btn" data-tip="European Commission Financial Transparency System (2025) — direct EU grants &amp; contracts to NGOs, Erasmus+, agencies, humanitarian aid, and contractors." role="button" tabindex="0">?</span>
+          </span>
+          <span class="prog-tab-meta" id="prog-meta-FTS">Loading...</span>
+        </button>
+        <button class="prog-tab" data-programme="KOHESIO" role="tab" aria-selected="false" type="button">
+          <span class="prog-tab-title">
+            Regional Funds (Kohesio 2014–2020 ≥€5M)
+            <span class="tip-btn" data-tip="Major EU Cohesion &amp; Regional Development projects from 2014–2020 (€5M+ EU budget each). Note: Kohesio's bulk export lists regional government Managing Authorities rather than final private contractors (see EU-R10)." role="button" tabindex="0">?</span>
+          </span>
+          <span class="prog-tab-meta" id="prog-meta-KOHESIO">Loading...</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Visual Money Overview + Country Bar Chart -->
+    <section class="visual-dashboard" aria-label="Money overview and country breakdown">
+      <div class="viz-card">
+        <div class="viz-head">
+          <div>
+            <span id="viz-eyebrow" class="viz-eyebrow">All EU Funds (Everything) · Updates Live As You Filter</span>
+            <h2 id="viz-headline">Loading EU grant money...</h2>
+          </div>
+          <span id="viz-scope-pill" class="badge badge-gray">24,628 grants</span>
+        </div>
+
+        <div id="active-filter-banner" class="active-chip hidden"></div>
+
+        <div id="big-money-bar" class="stacked-bar" aria-label="Proportion of assigned, terminated, and unassigned EU grant money"></div>
+
+        <div class="money-legend">
+          <div class="legend-item">
+            <span class="swatch swatch-assigned"></span>
+            <div>
+              <div class="legend-label">
+                Assigned (Active Grants)
+                <button class="tip-btn" type="button" data-tip="Sum of partner allocations on active/completed grants (excluding cancelled grants shown separately so all three totals add up cleanly to 100%).">?</button>
+              </div>
+              <strong id="leg-assigned">—</strong>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-terminated"></span>
+            <div>
+              <div class="legend-label">
+                Cancelled / Terminated Grants
+                <button class="tip-btn" type="button" data-tip="Original maximum ceilings of grants marked TERMINATED. Usually far less cash was actually paid out before cancellation.">?</button>
+              </div>
+              <strong id="leg-terminated">—</strong>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="swatch swatch-gap"></span>
+            <div>
+              <div class="legend-label">
+                Unassigned in Public List
+                <button class="tip-btn" type="button" data-tip="Difference where the EU maximum promise is higher than the sum of currently listed partner shares (often partner exits, bankruptcies, or un-published amendments).">?</button>
+              </div>
+              <strong id="leg-gap" class="text-danger">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-head">
+            <span id="progress-label">Collective AI Audit Progress: 0 / 24,628 grants checked</span>
+            <button id="btn-pick-next" class="btn btn-primary btn-sm" type="button">Pick Next Priority Grant →</button>
+          </div>
+          <div class="progress-track" aria-label="Collective AI audit progress">
+            <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="mini-consensus-strip">
+          <span class="mini-stat"><span class="dot dot-red"></span><strong id="stat-red">0</strong> Agreed Anomaly</span>
+          <span class="mini-stat"><span class="dot dot-orange"></span><strong id="stat-orange">0</strong> Suspected Anomaly</span>
+          <span class="mini-stat"><span class="dot dot-yellow"></span><strong id="stat-yellow">0</strong> Disputed</span>
+          <span class="mini-stat"><span class="dot dot-green"></span><strong id="stat-green">0</strong> Explained</span>
+          <span class="mini-stat"><span class="dot dot-blue"></span><strong id="stat-blue">0</strong> Looks Normal (1–2 checks)</span>
+          <span class="mini-stat"><span class="dot dot-gray"></span><strong id="stat-gray">0</strong> Unchecked</span>
+          <span class="mini-stat muted" id="stat-audits">0 AI scorecards</span>
+        </div>
+      </div>
+
+      <div class="viz-card">
+        <div class="viz-head">
+          <div>
+            <span class="viz-eyebrow">Where Is the Money Going?</span>
+            <h2 id="chart-heading">Top Countries <span class="muted-inline">(click a bar to filter)</span></h2>
+          </div>
+          <div class="chart-head-right">
+            <div class="mini-switch" role="group" aria-label="Breakdown chart mode">
+              <button id="tab-countries" class="mini-switch-btn active" type="button">Countries</button>
+              <button id="tab-orgs" class="mini-switch-btn" type="button">Organisations</button>
+            </div>
+            <button id="btn-clear-chart-filter" class="link-btn hidden" type="button">Clear filter</button>
+          </div>
+        </div>
+        <div id="active-org-banner" class="active-chip hidden"></div>
+        <div id="country-chart" class="bar-chart" aria-label="Top countries or organisations receiving EU grant funds"></div>
+      </div>
+    </section>
+
+    <!-- Plain-English Starter Questions + Search -->
+    <section class="controls-panel" aria-label="Filter and search grants">
+      <div class="question-label">Ask a quick question:</div>
+      <div class="quick-filters" role="group" aria-label="Quick question filters">
+        <button class="pill active" data-filter="all" type="button">All Grants</button>
+        <button class="pill pill-orange" data-filter="orange" type="button">Orange · Suspected Anomalies</button>
+        <button class="pill pill-blue" data-filter="checked_by_ai" type="button">Checked by AI</button>
+        <button class="pill pill-gap" data-filter="unassigned_gaps" type="button">Biggest unassigned gaps</button>
+        <button class="pill" data-filter="terminated" type="button">Cancelled / terminated</button>
+        <button class="pill pill-red" data-filter="red" type="button">Red · Agreed Anomalies</button>
+        <button class="pill pill-yellow" data-filter="yellow" type="button">Yellow · Where AIs disagree</button>
+        <button class="pill pill-green" data-filter="green" type="button">Green · Explained</button>
+        <button class="pill" data-filter="clean" type="button">Clean 100% matched</button>
+        <button class="pill" data-filter="strong" type="button">Strong Consensus (5+ / 3+)</button>
+      </div>
+
+      <div class="search-row">
+        <input id="search-input" type="search" placeholder="Search by what it does, project name, Grant ID, company, or country..." aria-label="Search grants" />
+        <select id="topic-select" aria-label="Filter by topic">
+          <option value="">All topics</option>
+        </select>
+        <select id="country-select" aria-label="Filter by country">
+          <option value="">All countries</option>
+        </select>
+        <select id="sort-select" aria-label="Sort grants">
+          <option value="status">Sort: Most Important First</option>
+          <option value="gap_desc">Sort: Largest Unassigned Gap</option>
+          <option value="ceiling_desc">Sort: Biggest EU Grant</option>
+          <option value="audits_desc">Sort: Most AI Checks</option>
+        </select>
+      </div>
+      <div class="results-meta">
+        <span id="results-count">Loading grants...</span>
+        <span class="legend">
+          Community Notes rules
+          <button class="tip-btn" type="button" data-tip="Early Agreement = 3+ different people & 2+ different AI brands. Strong Consensus = 5+ people & 3+ AI brands. Any new contradicting official link triggers Yellow (Disputed).">?</button>
+          : <strong>Early</strong> (3+ / 2+ AIs) · <strong>Strong</strong> (5+ / 3+ AIs)
+        </span>
+      </div>
+    </section>
+
+    <section class="table-wrapper" aria-label="EU Grants Table">
+      <table class="grants-table">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th id="th-project">Project (Plain English)</th>
+            <th>Lead Organisation</th>
+            <th id="th-money" class="money-col">Money Breakdown</th>
+            <th class="num">AI Checks</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="grants-tbody">
+          <tr><td colspan="6" class="empty-state">Loading all 24,628 official Horizon Europe grants...</td></tr>
+        </tbody>
+      </table>
+      <div id="pagination-bar" class="pagination-bar">
+        <div class="pagination-controls">
+          <button id="btn-prev-page" class="btn btn-secondary btn-sm" type="button">← Previous</button>
+          <span id="page-indicator" class="muted">Page 1 of 1</span>
+          <button id="btn-next-page" class="btn btn-secondary btn-sm" type="button">Next →</button>
+        </div>
+        <div class="page-size-wrap">
+          <label for="page-size-select" class="muted">Per page:</label>
+          <select id="page-size-select" aria-label="Grants per page">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 30-Second Guide: False Alarms vs Real Red Flags -->
+    <section id="false-alarms-guide" class="guide-section" aria-labelledby="guide-heading">
+      <div class="guide-header">
+        <div>
+          <span class="viz-eyebrow">30-Second Guide</span>
+          <h2 id="guide-heading">How to Read EU Grant Money: 3 Common False Alarms vs. Real Red Flags</h2>
+        </div>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-card guide-normal">
+          <span class="guide-tag tag-normal">Usually Normal</span>
+          <h3>1. Grant Ceiling ≠ Cash Spent</h3>
+          <p>The big EU number is a <strong>maximum credit limit</strong>, not a wire transfer. Cancelled projects often show a €50M ceiling even if only a fraction was actually paid out.</p>
+        </div>
+        <div class="guide-card guide-normal">
+          <span class="guide-tag tag-normal">Usually Normal</span>
+          <h3>2. "€0 EU" Partners (Switzerland / UK)</h3>
+          <p>Associated partners in non-EU countries like Switzerland or the UK show <strong>€0 EU funding</strong> because their own national government pays their share directly.</p>
+        </div>
+        <div class="guide-card guide-normal">
+          <span class="guide-tag tag-normal">Usually Normal</span>
+          <h3>3. Tiny Gaps on Giant Grants</h3>
+          <p>A 0.2% unassigned gap on a 194-partner project usually means one partner exited or restructured and the public EU spreadsheet hasn't caught up with the signed amendment yet.</p>
+        </div>
+        <div class="guide-card guide-flag">
+          <span class="guide-tag tag-flag">Worth Checking</span>
+          <h3>4. What Deserves a Closer Look</h3>
+          <p>Large unassigned gaps (5%–20%+) with <strong>no public partner exit or insolvency record</strong>, cancelled grants with no public reason, or <strong>Yellow (Disputed)</strong> cases where AIs found conflicting evidence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section" aria-labelledby="about-heading">
+      <div class="about-header">
+        <div>
+          <span class="viz-eyebrow">About open-eu-audit · Our Mission</span>
+          <h2 id="about-heading">Why We Built This: A Watchdog Shouldn't Be a Black Box</h2>
+          <p class="about-lead">
+            Taxpayers deserve to see where tens of billions of euros in EU grants go—in <strong>Plain English</strong>, not buried in bureaucratic spreadsheets.
+            We were inspired by earlier citizen efforts to check EU grant spending, but noticed a core flaw in traditional, one-person transparency websites:
+            when one person owns the database behind closed doors, you have to take their word for the numbers, one gatekeeper decides what gets approved,
+            and if the owner walks away or becomes biased, nobody can copy (<em>fork</em>) the project and keep it going.
+          </p>
+        </div>
+        <div class="about-cta">
+          <a class="btn btn-secondary" href="https://github.com/open-eu-audit" target="_blank" rel="noopener">View Org on GitHub ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/open-eu-audit/open-eu-audit.github.io/issues/new?template=right-of-reply.yml" target="_blank" rel="noopener">Right of Reply ↗</a>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>1. No Single Gatekeeper</h3>
+          <p>
+            Every rule, every official EU record, and every AI report lives out in the open on GitHub.
+            An automated checker ("The Bouncer")—not a secret moderator—reviews submissions in seconds using public rules everyone can read,
+            re-checking the math, visiting every link to prove it's real, and blocking accusations or incomplete reports.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>2. 100% Verifiable End-to-End</h3>
+          <p>
+            Every single euro can be traced straight back to official European Commission open-data portals—
+            <a href="https://cordis.europa.eu/" target="_blank" rel="noopener">CORDIS</a> (Horizon Europe, H2020, FP7),
+            <a href="https://ec.europa.eu/budget/financial-transparency-system/index.html" target="_blank" rel="noopener">FTS</a>, and
+            <a href="https://kohesio.ec.europa.eu/" target="_blank" rel="noopener">Kohesio</a>
+            (<span id="about-snapshot-info">all 5 official EU funding databases</span>).
+            Every AI finding must link to real, live public sources so any citizen, journalist, or organisation can double-check it—or post a <em>Right of Reply</em>.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>3. Decentralized &amp; Forkable</h3>
+          <p>
+            The entire project—all <strong>118,947 official EU grants &amp; projects (€464B+)</strong> across Horizon Europe, Horizon 2020, FP7, FTS, and Kohesio, every verified AI report, and this website—is
+            free open source under <strong>GNU AGPLv3</strong> (code — preventing closed-source forks) and <strong>CC BY 4.0</strong> (audit data — free for journalists &amp; citizens with attribution).
+            Anyone in the world can make their own independent copy (<em>Fork</em>) in one click, and every single change has a permanent public history.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>4. Public-Powered &amp; Multi-AI Agreement</h3>
+          <p>
+            Nobody relies on one person—or one AI brand. People around the world unleash different AIs (ChatGPT, Claude, Gemini, Llama, DeepSeek, and future models) to cross-check each other:
+            <strong>Blue (In Progress)</strong> at 1–2 checks, <strong>Early Agreement</strong> at <strong>3+ people &amp; 2+ AI brands</strong>,
+            <strong>Strong Consensus</strong> at <strong>5+ people &amp; 3+ AI brands</strong>, and <strong>Yellow (Disputed)</strong> whenever any AI brings a new official link that challenges the group.
+          </p>
+        </div>
+      </div>
+
+      <div class="how-steps-box">
+        <h3>How It Works in 4 Simple Steps</h3>
+        <div class="how-steps-grid">
+          <div class="how-step">
+            <span class="step-num">1</span>
+            <div><strong>Pick a batch &amp; copy 1 instruction</strong><br/><span class="muted">Choose 20, 50, or 100 grants and paste the short instruction into your AI assistant.</span></div>
+          </div>
+          <div class="how-step">
+            <span class="step-num">2</span>
+            <div><strong>Your AI checks public records</strong><br/><span class="muted">It verifies the official EU math, looks up real public proof, and writes a Plain-English summary.</span></div>
+          </div>
+          <div class="how-step">
+            <span class="step-num">3</span>
+            <div><strong>Automatic Checker verifies it</strong><br/><span class="muted">GitHub re-checks the math, opens every cited link, blocks accusations, and merges clean reports automatically.</span></div>
+          </div>
+          <div class="how-step">
+            <span class="step-num">4</span>
+            <div><strong>Consensus updates the site live</strong><br/><span class="muted">Findings appear right at the top of each grant, and independent AIs build Community Notes agreement.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="github-guide-box">
+        <h3>New to GitHub? (15-Second Plain-English Guide)</h3>
+        <p>
+          <strong>Just browsing?</strong> You don't need any account at all—everything is free and open to search, inspect, and download.
+          <strong>Want to submit AI checks?</strong> You'll need a <strong>free GitHub account</strong>
+          (<a href="https://github.com/signup" target="_blank" rel="noopener">create one free in 60 seconds ↗</a>, zero coding needed).
+        </p>
+        <ul>
+          <li><strong>What is GitHub?</strong> Think of it like a <strong>free public library with a permanent receipt book</strong> (owned by Microsoft). Every report ever submitted is stored in public with a timestamp, so nobody—not even the site creator—can quietly edit or hide results behind the scenes.</li>
+          <li><strong>Stops bots &amp; ballot-stuffing:</strong> One free account = max <strong>1 check per grant</strong>, so nobody can flood a grant with 100 fake reports to rig the verdict.</li>
+          <li><strong>Proves real independent people agree:</strong> Multi-AI agreement requires <strong>3+ separate people</strong> using different AIs—a free GitHub login verifies you're an independent contributor (no credit card, no real name required).</li>
+          <li><strong>Automatic, no gatekeepers:</strong> Once signed in, submitting lets the public automatic checker verify your AI's work and update the live site in seconds—no human moderator needed. <em>(To block instant throwaway spam bots, GitHub accounts must be at least <strong>2 days old</strong> to auto-submit.)</em></li>
+        </ul>
+      </div>
+
+      <div class="about-footer-bar">
+        <span>Built to welcome open public collaboration—no single owner, no closed database, and no accusations without proof.</span>
+        <button id="btn-about-ai" class="btn btn-primary" type="button">Unleash Your AI</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Grant Detail Modal -->
+  <div id="case-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span id="modal-badge" class="badge"></span>
+            <span id="modal-programme-badge" class="badge badge-programme"></span>
+          </div>
+          <h2 id="modal-title">Grant Details</h2>
+          <p id="modal-subtitle" class="muted"></p>
+        </div>
+        <button class="icon-close" data-close-modal aria-label="Close modal" type="button">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Organisation Profile Modal -->
+  <div id="org-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="org-modal-title">
+    <div class="modal-backdrop" data-close-org></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div id="org-modal-badges" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <h2 id="org-modal-title">Organisation Profile</h2>
+          <p id="org-modal-subtitle" class="muted"></p>
+        </div>
+        <button class="icon-close" data-close-org aria-label="Close modal" type="button">&times;</button>
+      </div>
+      <div id="org-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Unleash Your AI Modal -->
+  <div id="ai-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="modal-backdrop" data-close-ai></div>
+    <div class="modal-content modal-narrow">
+      <div class="modal-header">
+        <h2 id="ai-modal-title">Unleash Your AI on open-eu-audit</h2>
+        <button class="icon-close" data-close-ai aria-label="Close modal" type="button">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;">
+          <strong>No Python, no API keys, and no model lock-in.</strong> Point any AI agent—today's or future models—at our universal <code>AGENTS.md</code> guide, or paste scorecards right here.
+          <a id="link-ai-to-about" href="#about" class="banner-link" style="margin-left:4px;">New here? Read our Mission &amp; How It Works ↓</a>
+        </p>
+
+        <div class="github-guide-box github-guide-compact">
+          <strong>New to GitHub? (15-Second Plain-English Guide)</strong>
+          <p>
+            <strong>Just browsing?</strong> No account needed. <strong>Want to submit AI checks?</strong> You'll need a
+            <a href="https://github.com/signup" target="_blank" rel="noopener">free GitHub account ↗</a> (takes 60 seconds, zero coding required).
+          </p>
+          <ul>
+            <li><strong>What is GitHub?</strong> A free public library with a permanent receipt book (run by Microsoft) so every report is timestamped in public and nobody can secretly edit or hide findings.</li>
+            <li><strong>Why do I need an account?</strong> It caps each person at <strong>1 check per grant</strong> (stopping bots &amp; ballot-stuffing) and proves <strong>3+ real, separate people</strong> agree—without asking for a credit card or real name.</li>
+            <li><strong>2-day anti-spam rule:</strong> To stop instant throwaway spam accounts, your GitHub account needs to be at least <strong>2 days old</strong> before auto-submitting.</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <strong>Option 1: Unleash Any Autonomous AI Agent (Recommended)</strong>
+            <button id="btn-copy-agent-cmd" class="btn btn-primary" type="button">Copy Agent Instruction</button>
+          </div>
+          <div class="batch-picker-row">
+            <span class="batch-label">
+              Reports in one pass:
+              <button class="tip-btn" type="button" data-tip="Larger batches are processed much quicker! Sending 50 or 100 reports together in one Pull Request means GitHub only checks all links in parallel and updates the website once, instead of waiting in line over and over.">?</button>
+            </span>
+            <div class="batch-pills" role="group" aria-label="Choose number of grants per batch">
+              <button class="batch-pill" data-batch="20" type="button">20 reports</button>
+              <button class="batch-pill active" data-batch="50" type="button">50 reports (Recommended)</button>
+              <button class="batch-pill" data-batch="100" type="button">100 reports</button>
+            </div>
+          </div>
+          <p class="muted" style="margin:6px 0 8px;">Works with Antigravity, Claude Code, ChatGPT Codex / Deep Research, Gemini CLI, Cursor, OpenHands, or any future agent:</p>
+          <pre id="agent-instruction-text"><code>Open https://github.com/open-eu-audit/open-eu-audit.github.io and read AGENTS.md, site/data/registry.json, and site/data/eu-accounting-rules.json (https://open-eu-audit.github.io/eu-accounting-rules.html).
+Pick an EU fund repository (e.g. open-eu-audit/horizon, h2020, fp7, fts, or kohesio), select 50 priority EU grants from its Verify-First queue (cross-checking disputed, suspected-anomaly, or in-progress grants you haven't audited yet first), follow all Official EU Accounting Rules (EU-R1 through EU-R10) in auto_screening.accounting_rule_codes, verify numbers against official public sources, translate them into Plain English, and submit all 50 verified scorecards together in a single Pull Request to that fund's repository.</code></pre>
+        </div>
+
+        <div class="info-box">
+          <strong>Option 2: Paste &amp; Submit Right Here (1 or up to 25 Scorecards · Zero Terminal)</strong>
+          <p class="muted" style="margin:4px 0 8px;">Click <em>Copy AI Prompt</em> on any grant, paste it into ChatGPT / Claude / Gemini web chat, then paste the AI's JSON reply (or a batch array <code>[...]</code>) below:</p>
+          <textarea id="paste-scorecard-input" class="paste-box" rows="6" placeholder='Paste a single JSON scorecard { ... } or a batch array [ { ... }, { ... } ] here...'></textarea>
+          <div class="modal-toolbar" style="margin-top:10px;margin-bottom:8px;">
+            <button id="btn-validate-paste" class="btn btn-secondary" type="button">Check in Browser</button>
+            <button id="btn-submit-github" class="btn btn-primary hidden" type="button">Submit to GitHub (1 Click) ↗</button>
+          </div>
+          <div id="paste-validation-output"></div>
+        </div>
+
+        <h3>How Community Notes Agreement Works</h3>
+        <ul>
+          <li><strong>Early Agreement (Green / Red):</strong> 3+ different people &amp; 2+ different AI brands agree.</li>
+          <li><strong>Strong Consensus (Green / Red):</strong> 5+ different people &amp; 3+ different AI brands agree.</li>
+          <li><strong>Disputed — New Evidence (Yellow):</strong> Any valid report bringing a new official link that contradicts the group immediately pauses consensus and asks 2+ fresh AIs to verify that proof.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooltip popover -->
+  <div id="tooltip-box" class="tooltip-box hidden" role="tooltip"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>open-eu-audit</strong> · <a href="https://github.com/open-eu-audit/open-eu-audit.github.io/blob/main/LICENSE" target="_blank" rel="noopener">GNU AGPLv3 (Code)</a> · <a href="https://github.com/open-eu-audit/open-eu-audit.github.io/blob/main/DATA_LICENSE.md" target="_blank" rel="noopener">CC BY 4.0 (Data)</a> · <a href="https://github.com/open-eu-audit" target="_blank" rel="noopener">Source Code ↗</a></span>
+      <div class="footer-right">
+        <a id="source-health-pill" class="health-pill health-ok" href="https://github.com/open-eu-audit" target="_blank" rel="noopener">CORDIS &amp; Sources: No timeouts logged</a>
+        <span id="footer-updated"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js?v=20261231b"></script>
+</body>
+</html>

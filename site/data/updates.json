@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "updated_date": "2027-01-01",
+  "title": "open-eu-audit — Public Updates & Methodology Changelog",
+  "description": "Every major architectural, data, and accounting improvement to open-eu-audit — documented openly with permanent Git history.",
+  "updates": [
+    {
+      "version": "v1.4",
+      "date": "2027-01-01",
+      "tag": "Open-Source Protection",
+      "title": "Why We Had to Upgrade the License to GNU AGPLv3 (Code) + CC BY 4.0 (Data & Audits)",
+      "headline_metric": "Code: GNU AGPLv3 (stops closed-door private forks) · Data: CC BY 4.0 (free reuse with credit)",
+      "what_changed": "Transitioned open-eu-audit from the permissive MIT License to a dual open license across all repositories: GNU AGPLv3 (LICENSE) for all website code, parsers, and Automatic Bouncer scripts, plus Creative Commons Attribution 4.0 (DATA_LICENSE.md) for community AI scorecards and derived datasets.",
+      "why_it_matters": "We were forced to move away from MIT specifically to stop closed, gatekept organisations like Transparence Europe from taking an open-source public transparency initiative and running it behind closed doors on a private server. Under MIT, anyone could legally fork our entire platform, hide it on private infrastructure, rebrand it, and never publish their modified code. Under GNU AGPLv3, anyone who forks and runs this code as a website — even on private servers — is legally required to keep their full source code open and show visitors a prominent link to download it. Meanwhile, journalists, researchers, and citizens can freely cite and reuse all audit data under CC BY 4.0 with attribution.",
+      "highlights": [
+        "Blocks closed-source privatization: any public or network fork must remain open source under AGPLv3 with a visible source link",
+        "Zero friction for journalists and citizens: all audit data and Plain-English summaries stay freely reusable under CC BY 4.0 (matching the European Commission's open-data framework)",
+        "Applied across all 7 GitHub repositories (VektorError/open-eu-audit + all 6 federated open-eu-audit/* repos)"
+      ],
+      "links": [
+        { "label": "Read GNU AGPLv3 Code License ↗", "url": "https://github.com/open-eu-audit/open-eu-audit.github.io/blob/main/LICENSE" },
+        { "label": "Read CC BY 4.0 Data License ↗", "url": "https://github.com/open-eu-audit/open-eu-audit.github.io/blob/main/DATA_LICENSE.md" }
+      ]
+    },
+    {
+      "version": "v1.3",
+      "date": "2026-12-31",
+      "tag": "Scale & Decentralization",
+      "title": "Split Into 6 Modular Public Repositories (Built to Scale Forever)",
+      "headline_metric": "6 independent AGPLv3 + CC BY 4.0 repos · 119,004 / 119,004 audits migrated · ~88% smaller gzipped shards",
+      "what_changed": "Split the entire 119,004-grant European Union dataset into 6 clean, independent public repositories under github.com/open-eu-audit — one lightweight website Hub (open-eu-audit.github.io) plus five dedicated EU fund repositories (horizon, h2020, fp7, fts, and kohesio) — dual-licensed under GNU AGPLv3 (code) and CC BY 4.0 (data & audits). Every shard is gzip-compressed and all 5 fund repositories automatically feed live data into one unified web explorer.",
+      "why_it_matters": "Instead of cramming hundreds of thousands of grants and future citizen audits into one giant repository that slows down or hits size caps, each EU fund now scales independently. Hundreds of citizens and AI agents can verify different EU funds in parallel without bottlenecks, and anyone can download or fork either a single EU fund or the whole platform in one click — with zero private servers and zero gatekeepers.",
+      "highlights": [
+        "Dedicated public repos: open-eu-audit/horizon (24,628 grants), h2020 (35,389), fp7 (25,785), fts (23,466), and kohesio (9,736)",
+        "Shared Automatic Bouncer scripts pulled dynamically from the Hub repo so rule upgrades protect all 5 funds instantly",
+        "GitHub Pages artifact shrunk ~88% via native gzip shards (from 903.8 MB down to ~109 MB combined)"
+      ],
+      "links": [
+        { "label": "Explore Federated Org on GitHub ↗", "url": "https://github.com/open-eu-audit" },
+        { "label": "Federated Hub Website ↗", "url": "https://open-eu-audit.github.io/" }
+      ]
+    },
+    {
+      "version": "v1.2",
+      "date": "2026-12-31",
+      "tag": "Budget Honesty & Deep Research",
+      "title": "Round 2 EU Budget Audit: €11.37B Overlap Fix, Kohesio Clarity & €2.018T Budget Guide",
+      "headline_metric": "€453.56B net deduplicated (€11.37B FTS∩HORIZON overlap fixed) · EU-R9 & EU-R10 live",
+      "what_changed": "Conducted a second deep forensic audit across all 171 remaining anomalies, raw FTS/Kohesio exports, and EU Financial Regulation (EU, Euratom) 2024/2509. Deduplicated the €11.37B (6,689 rows) of 2025 Horizon Europe commitments that appear in both CORDIS and the annual FTS 2025 ledger on our combined 'All EU Funds' headline, relabeled Kohesio 2014–2020 (≥€5M) rows explicitly as Regional Managing Authorities rather than end contractors, added advisory EU-R9 investigation clues for H2020 purged-host ERC transfers and university mergers (UTRO), and published a Plain-English guide to the full €2.018 Trillion EU budget and its known blind spots.",
+      "why_it_matters": "Credible public oversight means never inflating headline totals through double-counting, never implying a regional ministry kept construction money meant for contractors, and being 100% upfront about what sits outside these 5 official portals (CAP agriculture ~€378B, NextGenerationEU/RRF ~€648B+, indirect EIB/UN conduits, cascade funding sub-grantees, and lump sum grants).",
+      "highlights": [
+        "Combined 'All EU Funds (Everything)' headline now shows €453.56B deduplicated (explicitly noting the 6,689-row / €11.37B overlap between CORDIS and FTS 2025)",
+        "Kohesio partner rows clearly labeled 'Regional Managing Authority (end contractor not listed in bulk Kohesio feed)' plus notes on 129 national upload quirks",
+        "Advisory EU-R9 clues embedded directly in H2020 ERC and UTRO university-merger grants (e.g., GMGalaxies 818085, ABWET 643071) so AI agents investigate real transfers without hiding anomalies"
+      ],
+      "links": [
+        { "label": "Read the €2.018T EU Budget & Blind Spots Guide →", "url": "eu-accounting-rules.html#eu-budget-scope" },
+        { "label": "Inspect Commit 6d9cc5b60c on GitHub ↗", "url": "https://github.com/VektorError/open-eu-audit/commit/6d9cc5b60c" }
+      ]
+    },
+    {
+      "version": "v1.1",
+      "date": "2026-12-31",
+      "tag": "Accounting Accuracy",
+      "title": "Official EU Accounting Rules (EU-R1–R8), Public Rules Page & Automatic Bouncer Guardrails",
+      "headline_metric": "15,122 noisy flags → 171 genuine, verifiable anomalies (€51.43M)",
+      "what_changed": "Audited our own Top 20 anomalies directly against raw European Commission CORDIS and FTS/ABAC accounting rules — uncovering and fixing real parser bugs and EU reporting quirks in public on GitHub. Fixed multi-tranche FTS budget summation (EU-R1), blocked sub-€100 rounding dust and Col V amendments (EU-R2), tagged ABAC unsplit joint building leases (EU-R3), Clean Sky 2 GAM umbrella grants (EU-R4), portable ERC host transfers and MSCA Global Fellowship double-counts (EU-R5), €0-gap routine early terminations (EU-R6), FTS Col Y Art. 38 provisional framework commitments (EU-R7), and legacy FP7 DG ENER/MOVE unsplit exports (EU-R8).",
+      "why_it_matters": "Naive 'ceiling minus partner sum = missing money' math floods citizen audits with thousands of false alarms. By fixing every bug openly, publishing a public EU Accounting Rules page plus machine-readable JSON for AI agents, and hard-coding guardrails into the Automatic Bouncer (with an override whenever real external proof is cited), our leaderboard now highlights only genuine, journalist-grade leads.",
+      "highlights": [
+        "Eliminated 11,345 false FTS flags (all 23,466 FTS commitments reconciled cleanly to official ABAC rules)",
+        "Published public eu-accounting-rules.html and machine-readable data/eu-accounting-rules.json as a single source of truth",
+        "Automatic Bouncer now rejects future false-positive scorecards and links agents straight to the exact violated EU rule"
+      ],
+      "links": [
+        { "label": "Read Official EU Accounting Rules (EU-R1–R10) →", "url": "eu-accounting-rules.html" },
+        { "label": "Inspect Commit 99c990f990 on GitHub ↗", "url": "https://github.com/VektorError/open-eu-audit/commit/99c990f990" }
+      ]
+    }
+  ]
+}

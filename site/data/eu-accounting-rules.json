@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.2",
+  "updated_date": "2026-12-31",
+  "web_url": "https://vektorerror.github.io/open-eu-audit/eu-accounting-rules.html",
+  "description": "Official EU open-data accounting rules (EU-R1..EU-R10) and full €2.018T EU budget scope reference enforced and advised by open-eu-audit across CORDIS (HORIZON, H2020, FP7), FTS (Direct Funds), and Kohesio (Regional Funds).",
+  "eu_budget_coverage": {
+    "total_package_eur": "~€2.018 trillion (MFF 2021–2027 ~€1.211T + NextGenerationEU ~€807B, current prices)",
+    "legal_framework": "EU Financial Regulation (EU, Euratom) 2024/2509 (entered into force Sept 2024; unified shared-management data system rolling out by 2028)",
+    "management_modes": [
+      {
+        "mode": "Shared Management (~68–74% of core MFF)",
+        "how_it_works": "Jointly run by EU Member State national/regional Managing Authorities and the European Commission.",
+        "examples": "Cohesion Policy (ERDF, CF, ESF+, JTF ~€370–390B) and Common Agricultural Policy (CAP ~€378B).",
+        "open_eu_audit_coverage": "Partial — Kohesio 2014–2020 projects ≥€5M (9,736 projects, €227.65B) are live; CAP (~€378B across 27 fragmented national portals with 2-year retention) and Kohesio <€5M / 2021–2027 are outside our 5 feeds."
+      },
+      {
+        "mode": "Direct Management (~23–37% incl. NextGenerationEU/RRF)",
+        "how_it_works": "Managed directly by European Commission departments and executive agencies (HaDEA, EISMEA, REA, ERCEA, CINEA) via grants, procurement, and prizes.",
+        "examples": "Horizon Europe (~€95.5B), Digital Europe, CEF, Erasmus+, LIFE, EU4Health, and RRF national plan disbursements (~€648–723B).",
+        "open_eu_audit_coverage": "Strong for Research & FTS — 100% of CORDIS (HORIZON, H2020, FP7) and FTS 2025 ≥€100k are live; RRF (~€648–723B) is paid to Member State treasuries with only 'Top 100 Final Recipients' lists published nationally (no unified EU CSV)."
+      },
+      {
+        "mode": "Indirect Management (~7–9%)",
+        "how_it_works": "Delegated to international partner organisations (EIB, UN bodies, World Bank), third-country governments, or national development banks (KfW, AFD).",
+        "examples": "Global Europe (NDICI), InvestEU guarantees, Humanitarian Aid, Ukraine Facility.",
+        "open_eu_audit_coverage": "Conduit-level only — FTS lists the intermediary ('EUROPEAN INVESTMENT BANK', 'UNITED NATIONS', 'REPUBLIC OF TURKIYE'), NOT downstream final sub-contractors."
+      }
+    ],
+    "known_blind_spots": [
+      {
+        "topic": "FTS 2025 ∩ Horizon Europe Overlap (€11.37B / 6,689 rows)",
+        "explanation": "FTS 2025 is an annual Commission ledger covering ALL direct-management programmes in 2025 — including 6,689 rows (€11.37B) of '1.0.11 - Horizon Europe' (plus some Joint Undertaking rows in DA/JU/EUI) that ALSO appear in the multi-year HORIZON CORDIS database. Our 'All EU Funds (Everything)' view explicitly discloses and deduplicates this €11.37B overlap."
+      },
+      {
+        "topic": "Kohesio Bulk Feed Lists Regional Managing Authorities, Not End Contractors",
+        "explanation": "In our Kohesio 2014–2020 (≥€5M) export, 0 of 9,843 rows contain an end-beneficiary company name; only the regional government Managing Authority is listed. We label these explicitly as 'Regional Managing Authority' so visitors do not mistake a ministry for the final private contractor."
+      },
+      {
+        "topic": "Cascade Funding / FSTP (Financial Support to Third Parties)",
+        "explanation": "In Horizon Europe and Digital Europe, consortium hubs often redistribute millions via open calls to dozens of SMEs/startups (€50k–€200k each). CORDIS organization.csv only shows the hub, never the downstream sub-grantees."
+      },
+      {
+        "topic": "Horizon Europe Lump Sum Grants",
+        "explanation": "Expanded under Financial Regulation 2024/2509, lump-sum grants pay fixed amounts upon Work Package completion rather than itemized cost audits — ceilings match partners cleanly, but input-level cost trails are not published."
+      },
+      {
+        "topic": "Statutory Thresholds & Privacy Redactions",
+        "explanation": "Under Financial Regulation Art. 38, FTS omits recipients under €15,000, natural-person scholarships/prizes, and security-sensitive contracts; our FTS tab also focuses on commitments ≥€100,000."
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "EU-R1",
+      "programmes": ["FTS"],
+      "title": "FTS Multi-Tranche Legal Commitments (Column E vs. Column F)",
+      "official_eu_mechanism": "In the European Commission Financial Transparency System (FTS / ABAC), one multi-year Legal Commitment (Column E, e.g., Chips JU, EuroHPC, ITER Fusion for Energy) routinely spans multiple separate Budget References (Column F, e.g., CSL.1329.1, CSL.1329.2, CSL.1329.3) in the same year.",
+      "real_example": "FTS2025-CSL_1882 (IMEC NanoIC) has 3 separate Budget References totalling €193.47M; each tranche matches Col R to €0.00. Taking max(Col W) instead of summing distinct Col F tranches fabricated a -€110.74M gap.",
+      "parser_behavior": "open-eu-audit sums commitment totals (Col W, falling back to Col U) across every distinct Budget Reference (Col F) inside each Legal Commitment (Col E).",
+      "agent_guidance": "Verify multi-tranche FTS records by summing ceilings per distinct Col F tranche. Do not compare a single tranche ceiling against the sum of all tranches.",
+      "recommended_status": "explained",
+      "recommended_category": "clean_match",
+      "bouncer_enforced": false,
+      "web_anchor": "EU-R1"
+    },
+    {
+      "id": "EU-R2",
+      "programmes": ["FTS", "HORIZON", "H2020", "FP7", "KOHESIO"],
+      "title": "Sub-€100 Rounding Tolerance & Documented FTS Column V Amendments",
+      "official_eu_mechanism": "The European Commission rounds FTS Column W (Total A+B) to whole euros while beneficiary Column R keeps exact cents, and records mid-year budget reductions/additions in Column V while Column R sometimes retains original Column U amounts. CORDIS exports also contain cent-level rounding across partners.",
+      "real_example": "FTS2025-CED_2032 has Col U = €153,066.10, Col V = -€45, Col W = €153,021 (rounded), and Col R = €153,066.10 — creating a €45.10 difference that is purely a documented amendment plus whole-euro rounding.",
+      "parser_behavior": "Differences with abs(gap) < €100 are treated as clean matches. FTS rows where sum(Col R) matches Col U within €100 and Col V != 0 are tagged EU-R2 (documented amendment) rather than allocation_gap.",
+      "agent_guidance": "NEVER classify any grant with abs(allocation_gap_eur) < €100 as unexplained_allocation_gap. For FTS Col V amendments where Col R matches Col U, use status='explained' and category='grant_amendment_or_unused_ceiling'.",
+      "recommended_status": "explained",
+      "recommended_category": "clean_match",
+      "bouncer_enforced": true,
+      "web_anchor": "EU-R2"
+    },
+    {
+      "id": "EU-R3",
+      "programmes": ["FTS"],
+      "title": "FTS Unsplit Joint / Multi-Beneficiary Contracts (Col R = €0 by ABAC Design)",
+      "official_eu_mechanism": "When ABAC does not store individual per-party euro splits on a multi-party contract (such as joint Brussels building leases/usufructs), the Commission intentionally publishes €0 in Col R and Col S for all co-beneficiaries and puts the total only in Col W.",
+      "real_example": "FTS2025-EAS_568016 (EU Schuman Building usufruct in Brussels, €25.95M) lists 4 co-beneficiaries (AXA, CAPARLON, Council of the EU, ING) all with Col R = €0 by ABAC design.",
+      "parser_behavior": "Multi-beneficiary FTS tranches with all-zero Col R/Col S and positive Col W are tagged EU-R3 and excluded from unexplained allocation_gap flags.",
+      "agent_guidance": "Do not classify EU-R3 unsplit joint contracts as unexplained_allocation_gap unless external official records contradict the contract. Use status='explained' (category='other_documented_factor') or status='insufficient_evidence' (category='missing_or_incomplete_data').",
+      "recommended_status": "explained",
+      "recommended_category": "other_documented_factor",
+      "bouncer_enforced": true,
+      "web_anchor": "EU-R3"
+    },
+    {
+      "id": "EU-R4",
+      "programmes": ["H2020", "HORIZON"],
+      "title": "Clean Sky 2 Joint Undertaking Multi-Annual Umbrella Grants (CS2-GAM-*)",
+      "official_eu_mechanism": "Clean Sky 2 Grant Agreements for Members (GAM) are massive multi-annual public-private Joint Undertaking umbrella agreements covering biennial budget phases, Core Partners, and Linked Third Parties. CORDIS's flat organization.csv only exports partial beneficiary rows (~52-65% of the GAM ceiling).",
+      "real_example": "H2020 807085 (ENG GAM 2018, €171.92M ceiling) and its 6 sibling CS2-GAM-2018 grants are closed Clean Sky 2 Joint Undertaking umbrellas accounting for €330.65M of apparent gap caused purely by flat CSV export limitations.",
+      "parser_behavior": "Projects matching CS2-GAM in topics or CS2-GAMS in masterCall are tagged EU-R4 and excluded from automatic allocation_gap flags.",
+      "agent_guidance": "Do not flag EU-R4 Joint Undertaking GAM umbrella grants as unexplained_allocation_gap based solely on CORDIS organization.csv. Use status='explained' and category='other_documented_factor' unless an external audit report (e.g., European Court of Auditors) documents a specific anomaly.",
+      "recommended_status": "explained",
+      "recommended_category": "other_documented_factor",
+      "bouncer_enforced": true,
+      "web_anchor": "EU-R4"
+    },
+    {
+      "id": "EU-R5",
+      "programmes": ["HORIZON", "H2020", "FP7"],
+      "title": "CORDIS Portable Grant Transfers, MSCA Global Fellowships & ecContribution Matching",
+      "official_eu_mechanism": "Three documented CORDIS CSV conventions cause false negative gaps when summed naively: (1) Portable ERC/MSCA transfers keep BOTH old and new host universities at full grant value while setting endOfParticipation=true on the former host; (2) Horizon Europe MSCA Global Fellowships put outgoing-phase costs in netEcContribution on non-EU associatedPartners whose ecContribution is blank (€0 direct EU funding under the MGA); (3) H2020 linked third-party transfers can cause netEcContribution to diverge while ecContribution matches ecMaxContribution to €0.00.",
+      "real_example": "FP7 336679 (FOPS-water, ERC Starting Grant moved from Max Planck to Univ. Vienna, creating a fake -€1.50M gap); HORIZON 101207180 (SPIN-COF MSCA GF with blank ecContribution on Northwestern University); H2020 952966 (FIBREGY, exact match on ecContribution).",
+      "parser_behavior": "open-eu-audit excludes blank-ecContribution associatedPartner outgoing costs, excludes ended former-host duplicates when active rows match ceiling within €100, and falls back to official ecContribution when it matches ecMaxContribution within €100.",
+      "agent_guidance": "When reviewing CORDIS grants with EU-R5 notes, verify against the official CORDIS page and treat the reconciled figure as explained/clean_match.",
+      "recommended_status": "explained",
+      "recommended_category": "clean_match",
+      "bouncer_enforced": false,
+      "web_anchor": "EU-R5"
+    },
+    {
+      "id": "EU-R6",
+      "programmes": ["HORIZON", "H2020", "FP7"],
+      "title": "Terminated Research Grants With €0 Math Gap",
+      "official_eu_mechanism": "Roughly 3-4% of EU research grants terminate early for routine reasons (e.g., a Marie Curie fellow accepts a permanent professorship, a startup pivots, or a clinical trial ends early). CORDIS does not publish a 'termination reason' column in its open data.",
+      "real_example": "Over 3,370 terminated HORIZON, H2020, and FP7 grants have €0.00 math discrepancy. Automatically labelling them 'Suspected Anomaly' purely because CORDIS lacks a termination-reason text box floods real anomalies with false alarms.",
+      "parser_behavior": "Terminated grants with abs(gap) < €100 are tagged EU-R6 and displayed under a neutral 'Terminated / Ended Early' filter rather than Orange 'Suspected Anomaly'.",
+      "agent_guidance": "For EU-R6 terminated grants with €0 math gap: if you find a public reason (university/consortium announcement), use status='explained' + category='terminated_with_public_reason'. If no public reason exists and no external red flag is cited, use status='insufficient_evidence' + category='missing_or_incomplete_data'. Do NOT use category='unexplained_termination' (status='unexplained_anomaly') unless you cite an external primary source documenting an actual irregularity.",
+      "recommended_status": "insufficient_evidence",
+      "recommended_category": "missing_or_incomplete_data",
+      "bouncer_enforced": true,
+      "web_anchor": "EU-R6"
+    },
+    {
+      "id": "EU-R7",
+      "programmes": ["FTS"],
+      "title": "FTS Provisional / Framework Commitments (Column Y — Financial Regulation Art. 38)",
+      "official_eu_mechanism": "For framework/global commitments (e.g., EEAS travel pools, Translation Centre frameworks), the Commission explicitly notes in FTS Column Y: 'Actual payments made until the time of publication (provisional commitment). Subsequent payments consuming this commitment will not be included in the estimated repartition for each beneficiary.' Under EU Financial Regulation Art. 38, payees below €15,000 or protected natural persons are also omitted.",
+      "real_example": "FTS2025-EAS_570034 (€5.38M) and FTS2025-CDT_167644 (€4.48M) both carry this exact official EC Column Y notice explaining why published beneficiary payments are lower than the global commitment ceiling.",
+      "parser_behavior": "FTS commitments carrying the official Column Y provisional-commitment text are tagged EU-R7 and excluded from automatic allocation_gap flags.",
+      "agent_guidance": "Do not classify EU-R7 provisional commitments as unexplained_allocation_gap unless external official audit sources report an irregularity. Use status='explained' and category='other_documented_factor'.",
+      "recommended_status": "explained",
+      "recommended_category": "other_documented_factor",
+      "bouncer_enforced": true,
+      "web_anchor": "EU-R7"
+    },
+    {
+      "id": "EU-R8",
+      "programmes": ["FP7", "H2020", "HORIZON"],
+      "title": "Legacy CORDIS Exports Without Per-Partner EUR Splits (All Partners €0)",
+      "official_eu_mechanism": "In legacy FP7 (2007-2013) exports — particularly Energy (DG ENER) and Transport (DG MOVE) collaborative projects — CORDIS lists the total ecMaxContribution and all consortium partner names, but leaves ecContribution blank (€0) on every single partner row.",
+      "real_example": "FP7 249812 (TWENTIES, €31.77M across 29 partners) and 193 similar legacy FP7 grants have sum_partner_allocations_eur = €0.00 because DG ENER/MOVE did not populate per-partner splits in the legacy CORDIS CSV.",
+      "parser_behavior": "Multi-partner CORDIS grants where ceiling > 0 and sum_partner_allocations_eur == €0 are tagged EU-R8 and excluded from automatic allocation_gap flags.",
+      "agent_guidance": "Do not classify EU-R8 unsplit legacy exports as unexplained_allocation_gap. Use status='insufficient_evidence' and category='missing_or_incomplete_data' (noting that official legacy CORDIS CSV omits per-partner splits).",
+      "recommended_status": "insufficient_evidence",
+      "recommended_category": "missing_or_incomplete_data",
+      "bouncer_enforced": true,
+      "web_anchor": "EU-R8"
+    },
+    {
+      "id": "EU-R9",
+      "programmes": ["H2020", "FP7", "HORIZON"],
+      "title": "H2020 Purged Former Hosts (ERC Portability), University Mergers (UTRO) & Sanctions Exits",
+      "official_eu_mechanism": "Unlike FP7 (which retains departed hosts with endOfParticipation=true), H2020 CORDIS bulk exports often completely delete departed or terminated beneficiaries from organization.csv while keeping the project's full original ecMaxContribution ceiling. Similarly, during university mergers (Universal Transfer of Rights & Obligations — UTRO), CORDIS can list the successor entity with ecContribution=€0 while preserving its exact totalCost.",
+      "real_example": "H2020 818085 (GMGalaxies, ERC Consolidator): PI Prof. Andrew Pontzen moved from UCL to Durham University; CORDIS deleted UCL (~€1.35M) leaving only Durham (€390k). H2020 643071 (ABWET): Tampere University Foundation (formed in 2019 merger) lists ec=€0 and totalCost=€1,076,581.44 — matching the grant's gap to the exact cent. H2020 871072 (EURIZON): Russian institutes removed after 2022 EU sanctions.",
+      "parser_behavior": "These grants STAY open for multi-AI verification (not auto-hidden), because CORDIS does not prove where the missing share went. Our parser adds an advisory EU-R9 investigation clue on H2020 ERC gaps and exact-cent UTRO merger matches.",
+      "agent_guidance": "When auditing H2020 ERC, MSCA, or consortium gaps, ALWAYS search public university/consortium pages for: (1) mid-project PI host transfers (ERC portability / UK-EU Brexit moves), (2) university mergers (UTRO where ec=€0 and totalCost matches the gap), or (3) partner withdrawals / sanctions removals. If you cite a live official source confirming the transfer/merger, classify as status='explained' + category='coordinator_change_or_insolvency' or 'other_documented_factor'.",
+      "recommended_status": "explained",
+      "recommended_category": "coordinator_change_or_insolvency",
+      "bouncer_enforced": false,
+      "web_anchor": "EU-R9"
+    },
+    {
+      "id": "EU-R10",
+      "programmes": ["FTS", "KOHESIO", "HORIZON", "H2020", "FP7"],
+      "title": "Cross-Portal Scope: FTS∩HORIZON Overlap, Kohesio Managing Authorities, Indirect Conduits & Cascade Funding",
+      "official_eu_mechanism": "EU open-data portals are NOT mutually exclusive and do not always list final end-recipients: (1) FTS 2025 is an annual ledger including €11.37B (6,689 rows) of 2025 Horizon Europe commitments also in CORDIS; (2) Kohesio 2014-2020 (≥€5M) bulk records list regional government Managing Authorities rather than private construction/service contractors (and 129 rows report eu_budget > total_eligible due to national upload quirks); (3) Indirect Management FTS rows list conduits (EIB, UN, World Bank); (4) Horizon Cascade Funding (FSTP) hubs redistribute funds to sub-grantees not listed in CORDIS.",
+      "real_example": "FTS 2025 lists 6,689 Horizon Europe commitments (€11.37B) overlapping with CORDIS HORIZON; Kohesio Q-records list regional ministries as Managing Authorities rather than final contractors; FTS 4500109615 lists the European Investment Bank as the conduit for Ukraine SME guarantees.",
+      "parser_behavior": "Our 'All EU Funds (Everything)' dashboard discloses and deduplicates the €11.37B FTS∩HORIZON overlap; Kohesio partner rows are explicitly typed as 'managing_authority' with EU-R10 context notes.",
+      "agent_guidance": "Never describe a Kohesio Managing Authority as a private contractor who kept the money, never treat an Indirect Management conduit (EIB/UN/World Bank) as the end spend without noting downstream distribution, and never double-count an FTS 2025 Horizon Europe row alongside its CORDIS record.",
+      "recommended_status": "explained",
+      "recommended_category": "other_documented_factor",
+      "bouncer_enforced": false,
+      "web_anchor": "EU-R10"
+    }
+  ]
+}
