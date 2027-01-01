@@ -236,6 +236,8 @@ def build_cordis_programme(zip_path: Path, programme: str, snapshot_date: str) -
             countries = sorted({p["country"] for p in partners if p["country"]})
 
             is_cs2_gam = ("CS2-GAM" in topics_code.upper()) or ("CS2-GAMS" in master_call.upper())
+            funding_scheme_upper = (row.get("fundingScheme") or "").strip().upper()
+            is_fp7_jti_tripartite = programme == "FP7" and funding_scheme_upper in ("JTI-CP-ENIAC", "JTI-CP-ARTEMIS")
             is_unsplit_legacy = ceiling > 0 and len(partners) > 0 and sum_partners == Decimal("0.00")
 
             auto_flags: list[str] = []
@@ -245,6 +247,11 @@ def build_cordis_programme(zip_path: Path, programme: str, snapshot_date: str) -
                 rule_codes.append("EU-R4")
                 info_notes.append(
                     "EU-R4: Clean Sky 2 Joint Undertaking multi-annual GAM umbrella grant — flat CORDIS organization.csv does not reflect full multi-phase/third-party breakdown."
+                )
+            elif is_fp7_jti_tripartite and abs(gap) >= Decimal("100.00"):
+                rule_codes.append("EU-R4")
+                info_notes.append(
+                    f"EU-R4: FP7 {funding_scheme_upper} Joint Undertaking tripartite co-funding grant (EU + Member State national ministries + industry) — flat CORDIS project.csv vs organization.csv mixes national/EU funding ceilings."
                 )
             elif is_unsplit_legacy:
                 rule_codes.append("EU-R8")
@@ -644,8 +651,14 @@ def build_fts_programme(xlsx_path: Path, snapshot_date: str) -> list[dict[str, A
 def build_kohesio_programme(json_path: Path, snapshot_date: str) -> list[dict[str, Any]]:
     """Parse official European Commission Kohesio major regional projects (>= EUR 5M)."""
     raw_rows = json.loads(json_path.read_text(encoding="utf-8"))
+    pl_eur_path = json_path.parent / "kohesio_pl_eur_verified.json"
+    pl_eur_map: dict[str, dict[str, float]] = (
+        json.loads(pl_eur_path.read_text(encoding="utf-8")) if pl_eur_path.exists() else {}
+    )
     cases: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
+    pln_corrected_count = 0
+    pln_dropped_sub5m = 0
 
     for r in raw_rows:
         uid_obj = r.get("operation_unique_identifier")
@@ -658,8 +671,37 @@ def build_kohesio_programme(json_path: Path, snapshot_date: str) -> list[dict[st
             continue
         seen_ids.add(gid)
 
-        eu_budget = parse_euro(str(r.get("project_eu_budget") or "0"))
-        total_elig = parse_euro(str(r.get("total_eligible_expenditure_amount") or str(eu_budget)))
+        raw_eu_budget = parse_euro(str(r.get("project_eu_budget") or "0"))
+        raw_total_elig = parse_euro(str(r.get("total_eligible_expenditure_amount") or str(raw_eu_budget)))
+        eu_budget = raw_eu_budget
+        total_elig = raw_total_elig
+        pln_fix_note: str | None = None
+
+        # EU-R10 Upstream EC Currency Fix: cohesiondata.ec.europa.eu mistakenly exported 1,287 Polish projects
+        # in Polish Zloty (PLN / Q218) stamped as "EUR". Replace with exact official EUR (Q226) from linkedopendata.eu.
+        if "Poland" in (r.get("country") or "") and qid in pl_eur_map:
+            v = pl_eur_map[qid]
+            if v.get("eu_eur") is not None:
+                true_eu = Decimal(str(round(float(v["eu_eur"]), 2))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                true_tot = (
+                    Decimal(str(round(float(v["tot_eur"]), 2))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+                    if v.get("tot_eur") is not None
+                    else true_eu
+                )
+                if raw_eu_budget > true_eu * Decimal("2.5"):
+                    pln_corrected_count += 1
+                    eu_budget = true_eu
+                    total_elig = true_tot
+                    pln_fix_note = (
+                        f"EU-R10 (Upstream EC Currency Fix): Official cohesiondata.ec.europa.eu bulk export mistakenly "
+                        f"reported Polish Złoty (PLN {float(raw_eu_budget):,.2f}) labeled as 'EUR' on this project; "
+                        f"corrected to the exact official EUR (Q226) amount (€{float(true_eu):,.2f}) from the "
+                        f"European Commission's linkedopendata.eu Knowledge Graph."
+                    )
+                if eu_budget < Decimal("5000000"):
+                    pln_dropped_sub5m += 1
+                    continue
+
         if eu_budget <= 0:
             continue
 
@@ -701,6 +743,8 @@ def build_kohesio_programme(json_path: Path, snapshot_date: str) -> list[dict[st
             f"Major EU Cohesion project ({r.get('programming_period') or '2014-2020'}, >= €5M EU budget, {fund_name})",
             "EU-R10: Kohesio 2014-2020 bulk export lists the regional government Managing Authority, not the final private contractor/sub-beneficiary.",
         ]
+        if pln_fix_note:
+            koh_notes.append(pln_fix_note)
         if total_elig > 0 and eu_budget > total_elig + Decimal("1.00"):
             koh_notes.append(
                 f"EU-R10: National Kohesio upload reports project_eu_budget (€{float(eu_budget):,.2f}) above total_eligible_expenditure_amount (€{float(total_elig):,.2f}) — national reporting quirk."

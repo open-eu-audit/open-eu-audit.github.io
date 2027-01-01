@@ -5,6 +5,25 @@
   "description": "Every major architectural, data, and accounting improvement to open-eu-audit — documented openly with permanent Git history.",
   "updates": [
     {
+      "version": "v1.5",
+      "date": "2027-01-01",
+      "tag": "Upstream EU Data Bug Fix",
+      "title": "Caught & Fixed a €39.5B Currency Bug in the EU's Own Kohesio Data + FP7 ENIAC JU & Top 26 H2020 Audits",
+      "headline_metric": "Poland Kohesio: €85.02B → €45.52B true EUR (1,287 EU PLN-as-EUR errors fixed) · Genuine anomalies: 171 → 132",
+      "what_changed": "During a cross-repo audit of our live grants, we discovered that the European Commission's own cohesiondata.ec.europa.eu bulk Kohesio export mistakenly stamped 'EUR' onto 1,287 Polish projects whose amounts were actually in Polish Złoty (PLN — roughly 4.17× larger than Euros!). For example, Poland's Warsaw–Dorohusk railway (Q85988) was exported as '€2.86B' when its true EU contribution is €685.25M. That upstream EU data bug inflated Poland's ≥€5M total from €45.52B to €85.02B and dragged 894 smaller Polish projects (€1.2M–€4.99M) past our €5M cutoff. We pulled the exact official EUR (Q226) values for all 2,900 Polish projects directly from the European Commission's linkedopendata.eu Knowledge Graph (zero guessed exchange rates), verified all other non-Eurozone countries (Romania, Czechia, Hungary, Croatia, Bulgaria, Sweden, Denmark) were already true EUR, expanded EU-R4 to cover 13 FP7 ENIAC/ARTEMIS Joint Undertaking tripartite grants (€9.23M), and web-verified 26 top H2020 anomalies (€18.89M across EURIZON, BCLLatlas, ABWET, and 23 ERC host transfers).",
+      "why_it_matters": "Even official European Commission bulk spreadsheets contain multi-billion-euro upstream mistakes that any closed black-box tracker (like Transparence Europe) blindly republishes without anyone able to inspect the raw math. Because open-eu-audit is 100% open source and verifiable row-by-row, we caught the EU's €39.50B Poland currency error, fixed every record straight from the Commission's own Knowledge Graph, and published the exact trail here in public.",
+      "highlights": [
+        "Fixed 1,287 upstream European Commission PLN-mislabeled-as-EUR rows in Kohesio using exact official Q226 (EUR) claims from linkedopendata.eu — correcting Poland from €85.02B (2,872 rows) to €45.52B (1,978 true ≥€5M projects) and dropping 894 sub-€5M PLN rows",
+        "All-EU-Funds total updated to 118,110 official grants totaling €414.05B net deduplicated (€425.41B gross across 5 portals)",
+        "Expanded EU-R4 to reconcile 13 FP7 ENIAC & ARTEMIS Joint Undertaking tripartite co-funding grants (€9.23M) and verified 26 top H2020 anomalies (€18.89M) with live primary sources — narrowing remaining Orange anomalies from 171 down to 132"
+      ],
+      "links": [
+        { "label": "Read Updated EU Accounting Rules (EU-R4 & EU-R10) →", "url": "eu-accounting-rules.html#EU-R4" },
+        { "label": "Inspect Live Kohesio Dataset →", "url": "index.html?programme=KOHESIO" },
+        { "label": "Inspect Code & Open Commits on GitHub ↗", "url": "https://github.com/open-eu-audit" }
+      ]
+    },
+    {
       "version": "v1.4",
       "date": "2027-01-01",
       "tag": "Open-Source Protection",

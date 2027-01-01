@@ -832,9 +832,13 @@
     const previewNote = activeProgramme === "all" && !allPacksLoaded && !hasActiveUserFilters()
       ? ` — showing top ${fmtInt(items.length)} priority grants across all 5 funds (click any programme tab or search to browse all ${fmtInt(siteIndex.summary.total_cases)})`
       : ` (${fmtInt(siteIndex.summary.total_cases)} total across all 5 EU funds)`;
+    const scopeTotalCases = activeProgramme === "all"
+      ? siteIndex.summary.total_cases
+      : (overviewData?.programmes?.[activeProgramme]?.total_cases || siteIndex.summary.total_cases);
+    const scopeLabelShort = activeProgramme === "all" ? "official EU grants" : `${programmeLabel(activeProgramme)} grants`;
     el("results-count").textContent = items.length
       ? `Showing ${fmtInt(startIdx + 1)}–${fmtInt(startIdx + pageItems.length)} of ${fmtInt(items.length)} matching grant${items.length === 1 ? "" : "s"}${previewNote}`
-      : `Showing 0 of ${fmtInt(siteIndex.summary.total_cases)} official EU grants`;
+      : `Showing 0 of ${fmtInt(scopeTotalCases)} ${scopeLabelShort}`;
 
     el("page-indicator").textContent = `Page ${fmtInt(currentPage)} of ${fmtInt(totalPages)}`;
     el("btn-prev-page").disabled = currentPage <= 1;

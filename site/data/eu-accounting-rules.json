@@ -11,7 +11,7 @@
         "mode": "Shared Management (~68–74% of core MFF)",
         "how_it_works": "Jointly run by EU Member State national/regional Managing Authorities and the European Commission.",
         "examples": "Cohesion Policy (ERDF, CF, ESF+, JTF ~€370–390B) and Common Agricultural Policy (CAP ~€378B).",
-        "open_eu_audit_coverage": "Partial — Kohesio 2014–2020 projects ≥€5M (9,736 projects, €227.65B) are live; CAP (~€378B across 27 fragmented national portals with 2-year retention) and Kohesio <€5M / 2021–2027 are outside our 5 feeds."
+        "open_eu_audit_coverage": "Partial — Kohesio 2014–2020 projects ≥€5M (8,842 projects, €188.14B true EUR after correcting 1,287 upstream Polish PLN-as-EUR EC rows) are live; CAP (~€378B across 27 fragmented national portals with 2-year retention) and Kohesio <€5M / 2021–2027 are outside our 5 feeds."
       },
       {
         "mode": "Direct Management (~23–37% incl. NextGenerationEU/RRF)",
@@ -91,12 +91,12 @@
     },
     {
       "id": "EU-R4",
-      "programmes": ["H2020", "HORIZON"],
-      "title": "Clean Sky 2 Joint Undertaking Multi-Annual Umbrella Grants (CS2-GAM-*)",
-      "official_eu_mechanism": "Clean Sky 2 Grant Agreements for Members (GAM) are massive multi-annual public-private Joint Undertaking umbrella agreements covering biennial budget phases, Core Partners, and Linked Third Parties. CORDIS's flat organization.csv only exports partial beneficiary rows (~52-65% of the GAM ceiling).",
-      "real_example": "H2020 807085 (ENG GAM 2018, €171.92M ceiling) and its 6 sibling CS2-GAM-2018 grants are closed Clean Sky 2 Joint Undertaking umbrellas accounting for €330.65M of apparent gap caused purely by flat CSV export limitations.",
-      "parser_behavior": "Projects matching CS2-GAM in topics or CS2-GAMS in masterCall are tagged EU-R4 and excluded from automatic allocation_gap flags.",
-      "agent_guidance": "Do not flag EU-R4 Joint Undertaking GAM umbrella grants as unexplained_allocation_gap based solely on CORDIS organization.csv. Use status='explained' and category='other_documented_factor' unless an external audit report (e.g., European Court of Auditors) documents a specific anomaly.",
+      "programmes": ["H2020", "HORIZON", "FP7"],
+      "title": "Joint Undertaking Multi-Annual Umbrellas & Tripartite Co-Funding Grants (Clean Sky 2 GAM, FP7 ENIAC / ARTEMIS)",
+      "official_eu_mechanism": "EU public-private Joint Undertakings (JUs) use specialized funding structures that flat CORDIS CSVs do not split cleanly: (1) Clean Sky 2 Grant Agreements for Members (CS2-GAM-*) are multi-annual umbrellas where flat organization.csv only exports ~52-65% of rows; (2) FP7 ENIAC and ARTEMIS Joint Technology Initiatives (JTI-CP-ENIAC, JTI-CP-ARTEMIS) used tripartite EU + Member State national ministry + industry co-funding, where project.csv ecMaxContribution vs organization.csv partner rows mix EU and national public ceilings.",
+      "real_example": "H2020 807085 (ENG GAM 2018, €171.92M ceiling) and its 6 sibling CS2-GAM umbrellas (€330.65M apparent gap); FP7 621217 (PANACHE, STMicroelectronics ENIAC JU, €33.71M public ceiling vs €30.74M partner sum, true EU share ~€13.32M) plus 12 sibling FP7 ENIAC/ARTEMIS JU pilot lines (€9.23M apparent gap).",
+      "parser_behavior": "Projects matching CS2-GAM/CS2-GAMS or FP7 funding schemes JTI-CP-ENIAC / JTI-CP-ARTEMIS with abs(gap) >= €100 are tagged EU-R4 and excluded from automatic allocation_gap flags.",
+      "agent_guidance": "Do not flag EU-R4 Joint Undertaking umbrella or tripartite JU grants as unexplained_allocation_gap based solely on flat CORDIS CSVs. Use status='explained' and category='other_documented_factor' unless an external audit report (e.g., European Court of Auditors) documents a specific anomaly.",
       "recommended_status": "explained",
       "recommended_category": "other_documented_factor",
       "bouncer_enforced": true,
@@ -173,7 +173,7 @@
       "title": "Cross-Portal Scope: FTS∩HORIZON Overlap, Kohesio Managing Authorities, Indirect Conduits & Cascade Funding",
       "official_eu_mechanism": "EU open-data portals are NOT mutually exclusive and do not always list final end-recipients: (1) FTS 2025 is an annual ledger including €11.37B (6,689 rows) of 2025 Horizon Europe commitments also in CORDIS; (2) Kohesio 2014-2020 (≥€5M) bulk records list regional government Managing Authorities rather than private construction/service contractors (and 129 rows report eu_budget > total_eligible due to national upload quirks); (3) Indirect Management FTS rows list conduits (EIB, UN, World Bank); (4) Horizon Cascade Funding (FSTP) hubs redistribute funds to sub-grantees not listed in CORDIS.",
       "real_example": "FTS 2025 lists 6,689 Horizon Europe commitments (€11.37B) overlapping with CORDIS HORIZON; Kohesio Q-records list regional ministries as Managing Authorities rather than final contractors; FTS 4500109615 lists the European Investment Bank as the conduit for Ukraine SME guarantees.",
-      "parser_behavior": "Our 'All EU Funds (Everything)' dashboard discloses and deduplicates the €11.37B FTS∩HORIZON overlap; Kohesio partner rows are explicitly typed as 'managing_authority' with EU-R10 context notes.",
+      "parser_behavior": "Our 'All EU Funds (Everything)' dashboard discloses and deduplicates the €11.37B FTS∩HORIZON overlap; Kohesio partner rows are explicitly typed as 'managing_authority' with EU-R10 context notes, AND 1,287 Polish projects exported in Polish Złoty (PLN) labeled as 'EUR' by cohesiondata.ec.europa.eu are corrected to exact official EUR (Q226) figures from the European Commission's linkedopendata.eu Knowledge Graph (removing €39.50B of upstream EU currency inflation).",
       "agent_guidance": "Never describe a Kohesio Managing Authority as a private contractor who kept the money, never treat an Indirect Management conduit (EIB/UN/World Bank) as the end spend without noting downstream distribution, and never double-count an FTS 2025 Horizon Europe row alongside its CORDIS record.",
       "recommended_status": "explained",
       "recommended_category": "other_documented_factor",
