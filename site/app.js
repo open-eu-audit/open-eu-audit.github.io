@@ -95,7 +95,12 @@
     NO: "Norway", PL: "Poland", PT: "Portugal", RO: "Romania", RS: "Serbia",
     SE: "Sweden", SI: "Slovenia", SK: "Slovakia", TR: "Türkiye", UA: "Ukraine",
     UK: "United Kingdom", GB: "United Kingdom", US: "United States", CA: "Canada",
+    XK: "Kosovo", AN: "Netherlands Antilles", BU: "Myanmar",
   };
+
+  const REGION_DISPLAY = typeof Intl !== "undefined" && Intl.DisplayNames
+    ? new Intl.DisplayNames(["en"], { type: "region" })
+    : null;
 
   const el = (id) => document.getElementById(id);
 
@@ -265,7 +270,15 @@
 
   function countryName(code) {
     if (!code) return "Unknown";
-    return COUNTRY_NAMES[code.toUpperCase()] || code;
+    const c = String(code).trim().toUpperCase();
+    if (COUNTRY_NAMES[c]) return COUNTRY_NAMES[c];
+    if (REGION_DISPLAY && /^[A-Z]{2}$/.test(c)) {
+      try {
+        const resolved = REGION_DISPLAY.of(c);
+        if (resolved && resolved !== c) return resolved;
+      } catch {}
+    }
+    return c;
   }
 
   function fmtExactEur(val) {
@@ -615,7 +628,7 @@
     const overlapCases = !isNarrowed && activeProgramme === "all" ? Number(scopeSummary?.fts_horizon_overlap_cases || 0) : 0;
     const headlineEur = overlapEur > 0 ? Number(scopeSummary?.deduplicated_total_ceiling_eur || (totalCeiling - overlapEur)) : totalCeiling;
     const overlapNote = overlapEur > 0
-      ? ` <span class="muted-inline" style="font-size:0.78em;font-weight:500;">(deduplicated; excludes ${fmtShortEur(overlapEur)} / ${fmtInt(overlapCases)} Horizon Europe 2025 rows also inside FTS 2025 — <a href="eu-accounting-rules.html#EU-R10" style="color:inherit;text-decoration:underline;">EU-R10</a>)</span>`
+      ? ` <span class="muted-inline" style="font-size:0.78em;font-weight:500;">(net deduplicated — excludes ${fmtShortEur(overlapEur)} / ${fmtInt(overlapCases)} Horizon Europe 2025 rows also inside FTS 2025; bar below shows ${fmtShortEur(totalCeiling)} gross portal sums — <a href="eu-accounting-rules.html#EU-R10" style="color:inherit;text-decoration:underline;">EU-R10</a>)</span>`
       : "";
     el("viz-headline").innerHTML = `${fmtMoney(headlineEur)} <span class="muted-inline">promised across ${fmtInt(totalShownCount)} ${isNarrowed ? "matching " : ""}grant${totalShownCount === 1 ? "" : "s"}</span>${overlapNote}`;
     el("viz-scope-pill").textContent = isNarrowed
@@ -738,7 +751,7 @@
       }
     } else {
       const orgCountLabel = fmtInt(scopeSummary?.total_organisations_count || 36367);
-      el("chart-heading").innerHTML = `Top Organisations <span class="muted-inline">(${isUnfiltered ? `${orgCountLabel} orgs · ` : "by lead grants · "}click bar or Profile)</span>`;
+      el("chart-heading").innerHTML = `Top Organisations <span class="muted-inline">(${isUnfiltered ? `${orgCountLabel} orgs · ` : "by lead grants · "}click bar to filter; Profile opens CORDIS orgs)</span>`;
       const sortedOrgs = isUnfiltered && scopeSummary?.top_orgs
         ? scopeSummary.top_orgs.slice(0, 8).map((x) => [x.name, x.total_eur, x.organisation_id])
         : Object.entries(orgTotals).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([n, e]) => [n, e, orgIdByName[n] || ""]);
@@ -752,11 +765,11 @@
             const isSel = selectedOrg === org ? "selected" : "";
             const hasPic = /^\d+$/.test(String(pic || ""));
             return `
-              <div class="bar-row org-row ${isSel}" data-org="${escapeHtml(org)}" data-org-id="${escapeHtml(pic)}" title="${escapeHtml(org)}: ${fmtExactEur(eur)} — click bar to filter lead grants">
+              <div class="bar-row org-row ${hasPic ? "" : "no-profile"} ${isSel}" data-org="${escapeHtml(org)}" data-org-id="${escapeHtml(pic)}" title="${escapeHtml(org)}: ${fmtExactEur(eur)} — click bar to filter lead grants">
                 <span class="bar-name">${escapeHtml(org)}</span>
                 <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:#0d9488;"></div></div>
                 <span class="bar-val">${fmtShortEur(eur)}</span>
-                ${hasPic ? `<button class="profile-mini-btn" type="button" data-open-org="${escapeHtml(pic)}">Profile</button>` : `<span></span>`}
+                ${hasPic ? `<button class="profile-mini-btn" type="button" data-open-org="${escapeHtml(pic)}">Profile</button>` : ""}
               </div>
             `;
           })
@@ -1545,6 +1558,33 @@
             .join("")
         : `<p class="muted">No grants listed.</p>`;
 
+      const totalCost = Number(ht.total_project_cost_eur || 0);
+      const euPromised = Number(ht.total_eu_promised_eur || 0);
+      const costIncomplete = totalCost > 0 && totalCost < euPromised * 0.99;
+      const cofundCardHtml = totalCost <= 0
+        ? `<div class="org-kpi">
+             <span class="org-kpi-label">Skin in the Game (Co-Funding)</span>
+             <strong>Not Listed in CORDIS</strong>
+             <span class="muted">CORDIS does not publish project totalCost for these grants.</span>
+           </div>`
+        : costIncomplete
+          ? `<div class="org-kpi">
+               <span class="org-kpi-label">Skin in the Game (Co-Funding)</span>
+               <strong>Partial CORDIS Cost Data</strong>
+               <span class="muted">Reported cost: ${fmtShortEur(totalCost)} (CORDIS omits totalCost on some grants such as ERC/MSCA, so reported cost is lower than EU funding)</span>
+             </div>`
+          : `<div class="org-kpi">
+               <span class="org-kpi-label">Skin in the Game (Co-Funding)</span>
+               <strong>${euShare}% EU / ${ownShare}% Own</strong>
+               <div class="cofund-bar"><div class="cofund-fill" style="width:${euShare}%"></div></div>
+               <span class="muted">Total project cost: ${fmtShortEur(totalCost)}</span>
+             </div>`;
+      const scopeNoticeHtml = activeProgramme !== "HORIZON"
+        ? `<div class="info-box" style="margin-bottom:12px;">
+             <strong>Profile Scope:</strong> Organisation profiles currently aggregate official <strong>Horizon Europe (2021–2027)</strong> CORDIS records across all 24,628 grants (H2020, FP7, FTS &amp; Kohesio totals appear in the main table and grant modals).
+           </div>`
+        : "";
+
       const ledCount = Number(ht.coordinator_grants || 0);
       el("org-modal-body").innerHTML = `
         <div class="modal-toolbar">
@@ -1553,6 +1593,8 @@
           ${ledCount > 0 ? `<button id="btn-filter-to-org" class="btn btn-primary" type="button">Filter Grants Led by Them (${fmtInt(ledCount)})</button>` : ""}
           <button id="btn-copy-org-link" class="btn btn-secondary" type="button">Copy Org Link</button>
         </div>
+
+        ${scopeNoticeHtml}
 
         <div class="info-box">
           <strong>Registered Address (Official EU CORDIS Record):</strong> ${escapeHtml(addrParts.join(", ") || "Not listed in CORDIS")}
@@ -1570,12 +1612,7 @@
             <strong>${ht.total_grants || 0}</strong>
             <span class="muted">${ht.coordinator_grants || 0} as Project Lead</span>
           </div>
-          <div class="org-kpi">
-            <span class="org-kpi-label">Skin in the Game (Co-Funding)</span>
-            <strong>${euShare}% EU / ${ownShare}% Own</strong>
-            <div class="cofund-bar"><div class="cofund-fill" style="width:${euShare}%"></div></div>
-            <span class="muted">Total project cost: ${fmtShortEur(ht.total_project_cost_eur)}</span>
-          </div>
+          ${cofundCardHtml}
           <div class="org-kpi">
             <span class="org-kpi-label">Track Record Notes</span>
             <strong>${ht.terminated_grants || 0} cancelled</strong>
@@ -1688,6 +1725,15 @@
 
   async function init() {
     initTooltips();
+    // Immediately sync initial ?programme= tab highlight before network fetches finish
+    const earlyProg = new URLSearchParams(window.location.search).get("programme");
+    if (earlyProg && document.querySelector(`.prog-tab[data-programme="${CSS.escape(earlyProg)}"]`)) {
+      document.querySelectorAll(".prog-tab[data-programme]").forEach((b) => {
+        const on = b.dataset.programme === earlyProg;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+    }
     const themeBtn = el("btn-theme-toggle");
     function updateThemeBtn() {
       if (!themeBtn) return;
@@ -2084,7 +2130,7 @@
 
         out.innerHTML = `<p class="muted">Checking ${cards.length} scorecard(s) against official EU catalog...</p>`;
         const byId = new Map(siteIndex.cases.map((c) => [c.grant_id, c]));
-        // Look up any grant not currently in memory directly from the 64-way official shards (covers all 118,947 grants!)
+        // Look up any grant not currently in memory directly from the 64-way official shards (covers all 119,004 grants!)
         for (const sc of cards) {
           const gid = String(sc?.grant_id || "").trim();
           if (gid && !byId.has(gid)) {

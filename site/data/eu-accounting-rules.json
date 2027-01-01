@@ -1,7 +1,7 @@
 {
   "schema_version": "1.2",
   "updated_date": "2026-12-31",
-  "web_url": "https://vektorerror.github.io/open-eu-audit/eu-accounting-rules.html",
+  "web_url": "https://open-eu-audit.github.io/eu-accounting-rules.html",
   "description": "Official EU open-data accounting rules (EU-R1..EU-R10) and full €2.018T EU budget scope reference enforced and advised by open-eu-audit across CORDIS (HORIZON, H2020, FP7), FTS (Direct Funds), and Kohesio (Regional Funds).",
   "eu_budget_coverage": {
     "total_package_eur": "~€2.018 trillion (MFF 2021–2027 ~€1.211T + NextGenerationEU ~€807B, current prices)",

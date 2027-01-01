@@ -25,7 +25,7 @@
       } catch(e) {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20270101b" />
+  <link rel="stylesheet" href="styles.css?v=20270101c" />
   <style>
     .updates-hero { margin: 24px 0 20px; padding: 24px; border-radius: 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
     .updates-hero h2 { margin: 6px 0 10px; font-size: 1.6rem; }
@@ -150,11 +150,20 @@
             );
           }).join("");
 
-          if (window.location.hash) {
+          function scrollToHash() {
+            if (!window.location.hash) return;
             var targetId = decodeURIComponent(window.location.hash.slice(1));
             var target = document.getElementById(targetId);
-            if (target) target.scrollIntoView({ behavior: "smooth" });
+            if (!target) return;
+            requestAnimationFrame(function () {
+              target.scrollIntoView({ behavior: "auto", block: "start" });
+              setTimeout(function () {
+                target.scrollIntoView({ behavior: "auto", block: "start" });
+              }, 80);
+            });
           }
+          scrollToHash();
+          window.addEventListener("hashchange", scrollToHash);
         })
         .catch(function (err) {
           var host = document.getElementById("updates-container");
