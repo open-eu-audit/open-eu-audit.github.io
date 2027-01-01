@@ -1,6 +1,6 @@
 # open-eu-audit — Open-Source Citizen Audit of European Union Funding
 
-> Open-source, decentralized, version-controlled, multi-AI citizen audit of **118,110 official European Union grants & projects (€414.05B net deduplicated / €425.41B across 5 official portals)** in Plain English. Dual-licensed under **GNU AGPLv3** (code — preventing closed-source private-server forks) and **CC BY 4.0** (audit data — free for journalists and citizens with attribution).
+> Open-source, decentralized, version-controlled, multi-AI citizen audit of **118,110 official European Union grants & projects (€414.05B net deduplicated / €425.42B across 5 official portals)** in Plain English. Dual-licensed under **GNU AGPLv3** (code — preventing closed-source private-server forks) and **CC BY 4.0** (audit data — free for journalists and citizens with attribution).
 
 ## How open-eu-audit Compares to Transparence Europe
 `open-eu-audit` is the fully open-source, decentralized, verifiable alternative to closed web apps like **Transparence Europe**:
